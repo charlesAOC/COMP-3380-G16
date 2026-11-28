@@ -83,7 +83,7 @@ public class SearchDriver extends Query {
             };
 
             // prompt the user
-            Prompter prompt = new Prompter("Searching for drivers with %s in their name".formatted(searchTerm));
+            Prompter prompt = new Prompter("Searching for drivers with '%s' in their name".formatted(searchTerm));
 
             // print output header
             int tableWidth = Printer.PrintHeader(tableData);
@@ -104,7 +104,7 @@ public class SearchDriver extends Query {
             Printer.PrintFooter(tableWidth);
 
             // prompt the user
-            prompt.endPrompt("Found drivers with %s in their name");
+            prompt.endPrompt("Found drivers with '%s' in their name".formatted(searchTerm));
 
         } catch (SQLException e) {
             System.out.println(e.getMessage());
