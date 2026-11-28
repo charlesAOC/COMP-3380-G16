@@ -10,6 +10,7 @@ import logic.TableName;
 import logic.TableServices;
 import logic.util.Strings;
 import ui.Printer;
+import ui.Prompter;
 import ui.util.TabData;
 
 /**
@@ -81,6 +82,9 @@ public class SearchDriver extends Query {
                     new TabData("surname", 20)
             };
 
+            // prompt the user
+            Prompter prompt = new Prompter("Searching for drivers with %s in their name".formatted(searchTerm));
+
             // print output header
             int tableWidth = Printer.PrintHeader(tableData);
 
@@ -94,11 +98,13 @@ public class SearchDriver extends Query {
 
                 // print output row
                 Printer.PrintRow(tableData, colValues);
-
             }
 
             // print output footer
             Printer.PrintFooter(tableWidth);
+
+            // prompt the user
+            prompt.endPrompt("Found drivers with %s in their name");
 
         } catch (SQLException e) {
             System.out.println(e.getMessage());
