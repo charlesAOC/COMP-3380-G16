@@ -1,12 +1,12 @@
 package logic;
 
 import java.sql.SQLException;
-import java.util.HashMap;
 import java.util.Map;
 
 import persistence.AvgLapByCircuit;
 import persistence.DangerAndAttribution;
 import persistence.FastestPitStops;
+import persistence.SearchDriver;
 import ui.Prompter;
 
 /**
@@ -25,17 +25,18 @@ public class QueryServices {
      * Key -> console command
      * Value -> function corresponding to command
      */
-    private static final HashMap<String, Runnable> map = new HashMap<>(Map.of(
-            "h", () -> printHelp(),
-            "Queries", () -> printQueries(),
-            "0", () -> (new DangerAndAttribution()).executeQuery(),
-            "1", () -> (new AvgLapByCircuit()).executeQuery(),
-            "2", () -> (new FastestPitStops()).executeQuery(),
-            "create", () -> CreateTables(),
-            "insert", () -> InsertData(),
-            "select", () -> SelectData(USERARG),
-            "tables", () -> PrintTables(),
-            "clear", () -> Prompter.clearConsole()));
+    private static final Map<String, Runnable> map = Map.ofEntries(
+            Map.entry("h", () -> printHelp()),
+            Map.entry("Queries", () -> printQueries()),
+            Map.entry("0", () -> new DangerAndAttribution().executeQuery()),
+            Map.entry("1", () -> new AvgLapByCircuit().executeQuery()),
+            Map.entry("2", () -> new FastestPitStops().executeQuery()),
+            Map.entry("3", () -> new SearchDriver().executeQuery(USERARG)),
+            Map.entry("create", () -> CreateTables()),
+            Map.entry("insert", () -> InsertData()),
+            Map.entry("select", () -> SelectData(USERARG)),
+            Map.entry("tables", () -> PrintTables()),
+            Map.entry("clear", () -> Prompter.clearConsole()));
 
     /**
      * method eecute UI commands.
@@ -83,6 +84,7 @@ public class QueryServices {
         System.out.println("0              - Danger and Attrition Query");
         System.out.println("1              - Average Lap Time by Circuit Query");
         System.out.println("2              - Fastest Pit Stops");
+        System.out.println("3 <name>       - search driver leave <name> blank to display all drivers");
     }
 
     // create tables

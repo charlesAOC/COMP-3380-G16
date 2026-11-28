@@ -10,6 +10,7 @@ import logic.DBConnection;
 import logic.Pagination;
 import logic.TableName;
 import ui.Printer;
+import ui.Prompter;
 import ui.util.TabData;
 
 /**
@@ -61,6 +62,9 @@ public class FastestPitStops extends Query {
                     new TabData("time (ms)", 10)
             };
 
+            // prompt the user
+            Prompter prompt = new Prompter("Searching for fastest pit stops times");
+
             // print output header
             int tableWidth = Printer.PrintHeader(tableData);
 
@@ -88,6 +92,9 @@ public class FastestPitStops extends Query {
 
             // print output footer
             Printer.PrintFooter(tableWidth);
+
+            // prompt the user
+            prompt.endPrompt("Found fastest pit stops times");
 
         } catch (SQLException e) {
             System.out.println(e.getMessage());

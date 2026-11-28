@@ -9,14 +9,17 @@ public class UserInterface {
 
     public static void runConsole() {
 
+        // clear the console for better UX
+        Prompter.clearConsole();
+
         // init scanner and prompt user
         Scanner console = new Scanner(System.in);
 
         // pass scanner to others that may need it
         ScannerHelper.SetScanner(console);
 
-        System.out.println("Welcome! Type h for help.");
-        System.out.print("db > ");
+        // welcome message
+        Prompter.PromtUser("Welcome! Type h for help.");
 
         while (console.hasNextLine()) {
 
@@ -35,13 +38,11 @@ public class UserInterface {
             // execute query with args
             boolean cmdExecuted = QueryServices.Execute(command, arg);
 
-            // if command not recognized
-            if (!cmdExecuted) {
-                System.out.println("Unknown command. Type h for help.");
-            }
+            // set msg if no command found | otherwise null
+            String msg = !cmdExecuted ? "Unknown command. Type h for help." : null;
 
-            // next prompt
-            System.out.print("db > ");
+            // next command
+            Prompter.PromtUser(msg);
         }
 
         console.close();

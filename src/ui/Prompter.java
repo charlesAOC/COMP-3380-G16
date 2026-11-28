@@ -1,5 +1,7 @@
 package ui;
 
+import logic.util.Strings;
+
 /**
  * Prompter
  * Utility class to prompt the user as well as keep track of the elapsed times
@@ -35,6 +37,27 @@ public class Prompter {
     public void endPrompt(String msg) {
         long elapsedTime = System.nanoTime() - this.startTime;
         System.out.println(String.format("%s took %d ms", msg, (int) (elapsedTime / 1000000)));
+    }
+
+    /**
+     * Display a prompt for the user
+     * 
+     * @param msg message to print to console
+     */
+    public static void PromtUser(String msg) {
+        if (Strings.IsValidCell(msg)) {
+            System.out.println(msg);
+        }
+
+        // request the next command
+        NextCommand();
+    }
+
+    /**
+     * Prompt for next command
+     */
+    public static void NextCommand() {
+        System.out.print("db > ");
     }
 
     /**
