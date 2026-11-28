@@ -9,6 +9,9 @@ public class UserInterface {
 
     public static void runConsole() {
 
+        // clear the console for better UX
+        Prompter.clearConsole();
+
         // init scanner and prompt user
         Scanner console = new Scanner(System.in);
 
