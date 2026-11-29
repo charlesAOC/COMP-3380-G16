@@ -2,6 +2,7 @@ package logic;
 
 import java.util.Map;
 
+import logic.util.Strings;
 import persistence.FastestPitStops;
 import persistence.DriverConstructors;
 import persistence.DriverCurrentConstructor;
@@ -22,6 +23,14 @@ import ui.UserInterface;
  */
 public class DriverQueryServices extends QueryServices {
 
+    // class prop to hold driverId. makes driver querying easier
+    private static String DRIVERID = null;
+
+    // true if DRIVERID is not null
+    private static boolean IsSet() {
+        return DRIVERID != null;
+    }
+
     /**
      * Map to organise queries
      * Key -> console command
@@ -30,11 +39,12 @@ public class DriverQueryServices extends QueryServices {
     private static final Map<String, Runnable> map = Map.ofEntries(
             Map.entry("h", () -> printHelp()),
             Map.entry("search", () -> new SearchDriver().executeQuery(USERARG)),
-            Map.entry("bio", () -> DisplayDriverBio(USERARG)),
-            Map.entry("fin", () -> new DriverFinishPos().executeQuery(USERARG)),
-            Map.entry("flt", () -> new DriverFastestLapTime().executeQuery(USERARG)),
-            Map.entry("con", () -> new DriverConstructors().executeQuery(USERARG)),
-            Map.entry("pod", () -> new DriverPodium().executeQuery(USERARG)),
+            Map.entry("set", () -> SetDriverID(USERARG)),
+            Map.entry("bio", () -> DisplayDriverBio(IsSet() ? DRIVERID : USERARG)),
+            Map.entry("fin", () -> new DriverFinishPos().executeQuery(IsSet() ? DRIVERID : USERARG)),
+            Map.entry("flt", () -> new DriverFastestLapTime().executeQuery(IsSet() ? DRIVERID : USERARG)),
+            Map.entry("con", () -> new DriverConstructors().executeQuery(IsSet() ? DRIVERID : USERARG)),
+            Map.entry("pod", () -> new DriverPodium().executeQuery(IsSet() ? DRIVERID : USERARG)),
             Map.entry("clear", () -> Prompter.ClearConsole()),
             Map.entry("back", () -> LeaveDriverMode()));
 
@@ -73,6 +83,7 @@ public class DriverQueryServices extends QueryServices {
         System.out.println("clear                 - Clear console");
         System.out.println("q                     - Quit");
         System.out.println("search <name>         - search for drivers with <name> in their first/last name");
+        System.out.println("set <driverId>        - Set/unset <driverId> in memory");
         System.out.println("bio <driverId>        - Display bio for driver with driverId <driverId>");
         System.out.println("fin <driverId>        - Display finish position counts for <driverId>");
         System.out.println("flt <driverId>        - Display fastest lap times for <driverId> on each circuit");
@@ -105,6 +116,26 @@ public class DriverQueryServices extends QueryServices {
 
         // print footer
         Printer.PirntBioFooter();
+    }
+
+    /**
+     * save a driverId in memory for quicker querying
+     * 
+     * @param driverId id to store in memory
+     */
+    private static void SetDriverID(String driverId) {
+
+        // prompt user
+        if (Strings.IsValidCell(driverId)) {
+            System.out.println("driverId: <" + driverId + "> has been saved in memory.");
+            System.out.println("driverId no longer needs to be passed with each command.");
+            System.out.println("Enter 'set' with NO driverId to unset.");
+        } else {
+            System.out.println("driverId: <" + DRIVERID + "> has been removed from memory.");
+        }
+
+        // set prop
+        DRIVERID = driverId;
     }
 
     /**
