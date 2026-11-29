@@ -7,7 +7,6 @@ import java.sql.SQLException;
 
 import logic.DBConnection;
 import logic.TableName;
-import logic.TableServices;
 import logic.util.Strings;
 import ui.Printer;
 import ui.Prompter;
@@ -19,22 +18,6 @@ import ui.util.TabData;
  * search both forename and surname, sort by forename
  */
 public class SearchDriver extends Query {
-
-    /**
-     * Call the default select all from driver table if no argument is passed.
-     * fall back operation
-     * 
-     * @see persistence.Query#executeQuery()
-     * 
-     */
-    @Override
-    public void executeQuery() {
-        try {
-            TableServices.SelectAllFrom(TableName.DRIVER);
-        } catch (SQLException e) {
-            System.out.println(e.getMessage());
-        }
-    }
 
     /**
      * Search driver table for any matches on the forename and surname column
