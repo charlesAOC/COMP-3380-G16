@@ -143,6 +143,7 @@ public class QueryServices {
      */
     private static void EnterDriverMode() {
         System.out.println("Entering Driver Profile Mode...");
+        System.out.println("Type h for help.");
         UserInterface.SetUIMode(UIMode.DRIVER);
     }
 }

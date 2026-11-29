@@ -35,7 +35,7 @@ public class SearchDriver extends Query {
 
         // if no search term is passed, display the drivers column
         if (!Strings.IsValidCell(searchTerm)) {
-            executeQuery();
+            System.out.println("Invalid search parameter. Please enter a valid string.");
             return;
         }
 

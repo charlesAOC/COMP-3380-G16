@@ -44,20 +44,13 @@ public class Prompter {
      * 
      * @param msg message to print to console
      */
-    public static void PromtUser(String msg) {
+    public static void PromtUser(String msg, boolean isDriverMode) {
         if (Strings.IsValidCell(msg)) {
             System.out.println(msg);
         }
 
         // request the next command
-        NextCommand();
-    }
-
-    /**
-     * Prompt for next command
-     */
-    public static void NextCommand() {
-        System.out.print("db > ");
+        System.out.print(isDriverMode ? "driver > " : "db > ");
     }
 
     /**
