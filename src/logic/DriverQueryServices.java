@@ -124,7 +124,28 @@ public class DriverQueryServices extends QueryServices {
      * @param id id to store in memory
      */
     protected static void SetID(String id) {
-        SetID(id, UserInterface.getUIMode().getPrompt());
+
+        String errorMsg = "Invalid ID. Please enter a number OR search IDs with search <name>";
+
+        // make sure id isnt null or blank
+        if (!Strings.IsValidCell(id)) {
+            System.out.println(errorMsg);
+            return;
+        }
+
+        try {
+            // test that it is a valid number
+            Integer.parseInt(id);
+
+            Prompter.PromptInvalidArgs();
+
+            SetID(id, UserInterface.getUIMode().getPrompt());
+        } catch (NumberFormatException e) {
+
+            // if non-integer is passed
+            System.out.println(errorMsg);
+        }
+
     }
 
     /**
