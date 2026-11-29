@@ -2,11 +2,16 @@ package ui;
 
 import java.util.Scanner;
 
+import logic.DriverQueryServices;
 import logic.QueryServices;
 import logic.ScannerHelper;
 
 public class UserInterface {
 
+    // UI display mode DEFAULT | Driver
+    private static UIMode UI_MODE = UIMode.DEFAULT;
+
+    // run the user interface
     public static void runConsole() {
 
         // clear the console for better UX
@@ -36,7 +41,12 @@ public class UserInterface {
             }
 
             // execute query with args
-            boolean cmdExecuted = QueryServices.Execute(command, arg);
+            boolean cmdExecuted;
+            if (UI_MODE == UIMode.DEFAULT) {
+                cmdExecuted = QueryServices.Execute(command, arg);
+            } else {
+                cmdExecuted = DriverQueryServices.Execute(command, arg);
+            }
 
             // set msg if no command found | otherwise null
             String msg = !cmdExecuted ? "Unknown command. Type h for help." : null;
@@ -47,5 +57,10 @@ public class UserInterface {
 
         console.close();
         System.out.println("Exiting user interface...");
+    }
+
+    // setter
+    public static void SetUIMode(UIMode uiMode) {
+        UI_MODE = uiMode;
     }
 }

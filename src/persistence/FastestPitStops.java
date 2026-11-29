@@ -1,14 +1,17 @@
 package persistence;
 
 import java.sql.Connection;
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
 import logic.AccountHelper;
 import logic.DBConnection;
+import logic.Driver;
 import logic.Pagination;
 import logic.TableName;
+import logic.util.Strings;
 import ui.Printer;
 import ui.Prompter;
 import ui.util.TabData;
@@ -102,4 +105,50 @@ public class FastestPitStops extends Query {
 
     }
 
+    /**
+     * fastest lap for a driver using their driverId
+     * 
+     * args - [driverId]
+     * 
+     * @see persistence.Query#executeQuery(java.lang.String[])
+     */
+    @Override
+    public void executeQuery(String... args) {
+
+        // extract the search term
+        String driverId = args[0].trim();
+
+        // TODO: handle this
+        // if no search term is passed, display the drivers column
+        if (!Strings.IsValidCell(driverId)) {
+            return;
+        }
+
+        String str = """
+                SELECT min(p.milliseconds)
+                FROM   %s AS d
+                       INNER JOIN
+                       %s AS p
+                       ON d.driverId = p.driverId
+                WHERE  d.driverId = ?;
+                                                """.formatted(table(TableName.DRIVER), table(TableName.PIT_STOP));
+
+        // init connection
+        try (Connection connection = DBConnection.GetConnection()) {
+
+            // init prepared statement and set params
+            PreparedStatement statement = connection.prepareStatement(str);
+            statement.setInt(1, Integer.parseInt(driverId));
+
+            ResultSet res = statement.executeQuery();
+
+            // get the result | set fastest pit stop for user
+            while (res.next()) {
+                Driver.SetFastestPitStop(res.getInt(1));
+            }
+
+        } catch (SQLException | NumberFormatException e) {
+            System.out.println(e.getMessage());
+        }
+    }
 }
