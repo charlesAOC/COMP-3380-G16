@@ -13,15 +13,9 @@ import ui.Printer;
 /**
  * SelectDriverByID
  * Get Driver id, firstname, lastname, ref, dob, nationality from the driver
- * table
+ * table for driver bio
  */
 public class SelectDriverByID extends Query {
-
-    @Override
-    public void executeQuery() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'executeQuery'");
-    }
 
     @Override
     public void executeQuery(String... args) {
@@ -29,9 +23,9 @@ public class SelectDriverByID extends Query {
         // extract the search term
         String driverId = args[0].trim();
 
-        // TODO: handle this
-        // if no search term is passed, display the drivers column
+        // handle invalid inputs
         if (!Strings.IsValidCell(driverId)) {
+            System.out.println("Please pass a valid driverId, Search for driver id with 'search'...");
             return;
         }
 

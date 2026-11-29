@@ -12,18 +12,17 @@ public abstract class Query {
     /**
      * method called to execute query
      */
-    public abstract void executeQuery();
+    public void executeQuery() {
+        System.out.println("-- Error: unimplemented method --");
+    }
 
     /**
-     * overloaded method called to execute a query with arguments
-     * 
-     * if called on a sub-class that does not implement this method, call the
-     * default method
+     * method called to execute a query with arguments
      * 
      * @param arg string arguments that can be passed to the query (more than one)
      */
     public void executeQuery(String... args) {
-        executeQuery();
+        System.out.println("-- Error: unimplemented method --");
     }
 
     /**

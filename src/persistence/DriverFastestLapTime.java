@@ -7,6 +7,7 @@ import java.sql.SQLException;
 
 import logic.DBConnection;
 import logic.TableName;
+import logic.util.Strings;
 import ui.Printer;
 import ui.Prompter;
 import ui.util.TabData;
@@ -17,12 +18,6 @@ import ui.util.TabData;
  */
 public class DriverFastestLapTime extends Query {
 
-    @Override
-    public void executeQuery() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'executeQuery'");
-    }
-
     /**
      * drivers fastest laptime for each circuit
      * 
@@ -30,8 +25,14 @@ public class DriverFastestLapTime extends Query {
      */
     @Override
     public void executeQuery(String... args) {
-        // TODO handle invalids
+
         String driverId = args[0].trim();
+
+        // handle invalid inputs
+        if (!Strings.IsValidCell(driverId)) {
+            System.out.println("Please pass a valid driverId, Search for driver id with 'search'...");
+            return;
+        }
 
         String str = """
                 SELECT   d.driverId,

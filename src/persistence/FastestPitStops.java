@@ -117,9 +117,9 @@ public class FastestPitStops extends Query {
         // extract the search term
         String driverId = args[0].trim();
 
-        // TODO: handle this
-        // if no search term is passed, display the drivers column
+        // handle invalid inputs
         if (!Strings.IsValidCell(driverId)) {
+            System.out.println("Please pass a valid driverId, Search for driver id with 'search'...");
             return;
         }
 

@@ -21,22 +21,6 @@ import ui.util.TabData;
 public class SearchDriver extends Query {
 
     /**
-     * Call the default select all from driver table if no argument is passed.
-     * fall back operation
-     * 
-     * @see persistence.Query#executeQuery()
-     * 
-     */
-    @Override
-    public void executeQuery() {
-        try {
-            TableServices.SelectAllFrom(TableName.DRIVER);
-        } catch (SQLException e) {
-            System.out.println(e.getMessage());
-        }
-    }
-
-    /**
      * Search driver table for any matches on the forename and surname column
      * matching the argument passed
      * 
