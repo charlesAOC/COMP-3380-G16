@@ -32,7 +32,7 @@ public class QueryServices {
             Map.entry("1", () -> new AvgLapByCircuit().executeQuery()),
             Map.entry("2", () -> new FastestPitStops().executeQuery()),
             Map.entry("3", () -> new SearchDriver().executeQuery(USERARG)),
-            Map.entry("driver", () -> UserInterface.SetUIMode(UIMode.DRIVER)),
+            Map.entry("driver", () -> EnterDriverMode()),
             Map.entry("create", () -> CreateTables()),
             Map.entry("insert", () -> InsertData()),
             Map.entry("select", () -> SelectData(USERARG)),
@@ -136,5 +136,13 @@ public class QueryServices {
         for (TableName table : TableName.values()) {
             System.out.println(table);
         }
+    }
+
+    /**
+     * switch to driver profile mode
+     */
+    private static void EnterDriverMode() {
+        System.out.println("Entering Driver Profile Mode...");
+        UserInterface.SetUIMode(UIMode.DRIVER);
     }
 }

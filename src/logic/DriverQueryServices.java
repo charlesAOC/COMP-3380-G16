@@ -7,6 +7,10 @@ import ui.Prompter;
 import ui.UIMode;
 import ui.UserInterface;
 
+/**
+ * DriverQueryServices
+ * class that handles commands while in driver profile mode
+ */
 public class DriverQueryServices extends QueryServices {
 
     /**
@@ -16,9 +20,9 @@ public class DriverQueryServices extends QueryServices {
      */
     private static final Map<String, Runnable> map = Map.ofEntries(
             Map.entry("h", () -> printHelp()),
-            Map.entry("3", () -> new SearchDriver().executeQuery(USERARG)),
+            Map.entry("search", () -> new SearchDriver().executeQuery(USERARG)),
             Map.entry("clear", () -> Prompter.clearConsole()),
-            Map.entry("back", () -> UserInterface.SetUIMode(UIMode.DEFAULT)));
+            Map.entry("back", () -> LeaveDriverMode()));
 
     /**
      * method eecute UI commands.
@@ -50,9 +54,20 @@ public class DriverQueryServices extends QueryServices {
     // print the help prompt
     private static void printHelp() {
         System.out.println("Available commands:");
-        System.out.println("h              - Display list of commands");
-        System.out.println("back          - Leave driver profile mode");
-        System.out.println("clear          - Clear console");
-        System.out.println("q              - Quit");
+        System.out.println("h                 - Display list of commands");
+        System.out.println("back              - Leave driver profile mode");
+        System.out.println("clear             - Clear console");
+        System.out.println("q                 - Quit");
+        System.out.println("search <name>     - search for drivers with <name> in their first/last name");
+        System.out.println();
+    }
+
+    /**
+     * leave driver profile mode.
+     * back to default mode
+     */
+    private static void LeaveDriverMode() {
+        System.out.println("Leaving driver mode...");
+        UserInterface.SetUIMode(UIMode.DEFAULT);
     }
 }
