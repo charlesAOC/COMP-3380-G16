@@ -9,27 +9,22 @@ public class Driver {
     private static String dob = null;
     private static String nationality = null;
     private static Integer fastestPitStop = null;
-    private static Integer first = null;
-    private static Integer second = null;
-    private static Integer third = null;
 
     public static void DisplayDriverBio() {
         System.out.printf("""
                 Driver Details
-                --------------
-                ID:                    %d
-                First name:            %s
-                Last name:             %s
-                Ref:                   %s
-                Date of birth:         %s
-                Nationality:           %s
-                Fastest pit stop:      %d
-                First place finishes:  %d
-                Second place finishes: %d
-                Third place finishes:  %d
+                ----------------------------
+                ID:                       %d
+                First name:               %s
+                Last name:                %s
+                Ref:                      %s
+                Date of birth:            %s
+                Nationality:              %s
+                Fastest pit stop:         %d
+                ----------------------------
                 """,
                 id, firstName, lastName, ref, dob, nationality,
-                fastestPitStop, first, second, third);
+                fastestPitStop);
 
     }
 
@@ -64,18 +59,6 @@ public class Driver {
         return fastestPitStop;
     }
 
-    public static int GetFirst() {
-        return first;
-    }
-
-    public static int GetSecond() {
-        return second;
-    }
-
-    public static int GetThird() {
-        return third;
-    }
-
     ////////////////////////////////////////////////////////////////////
     /// SETTERS
     /// /////////////////////////////////////////////////////////////////
@@ -107,17 +90,4 @@ public class Driver {
     public static void SetFastestPitStop(int fastestPitStop_) {
         fastestPitStop = fastestPitStop_;
     }
-
-    public static void SetFirst(int first_) {
-        first = first_;
-    }
-
-    public static void SetSecond(int second_) {
-        second = second_;
-    }
-
-    public static void SetThird(int third_) {
-        third = third_;
-    }
-
 }
