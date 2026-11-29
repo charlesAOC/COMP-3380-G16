@@ -25,6 +25,7 @@ public class SelectDriverByID extends Query {
 
     @Override
     public void executeQuery(String... args) {
+
         // extract the search term
         String driverId = args[0].trim();
 

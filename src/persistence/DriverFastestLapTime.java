@@ -15,7 +15,7 @@ import ui.util.TabData;
  * DriverFastestLap
  * Drivers fastest laptimes for each circuit
  */
-public class DriverFastestLap extends Query {
+public class DriverFastestLapTime extends Query {
 
     @Override
     public void executeQuery() {

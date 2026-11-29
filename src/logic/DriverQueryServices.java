@@ -4,7 +4,8 @@ import java.util.Map;
 
 import persistence.FastestPitStops;
 import persistence.DriverConstructors;
-import persistence.DriverFastestLap;
+import persistence.DriverFastestLapTime;
+import persistence.DriverFastestSpeed;
 import persistence.DriverFinishPos;
 import persistence.DriverPodium;
 import persistence.SearchDriver;
@@ -30,7 +31,7 @@ public class DriverQueryServices extends QueryServices {
             Map.entry("search", () -> new SearchDriver().executeQuery(USERARG)),
             Map.entry("bio", () -> DisplayDriverBio(USERARG)),
             Map.entry("fin", () -> new DriverFinishPos().executeQuery(USERARG)),
-            Map.entry("flt", () -> new DriverFastestLap().executeQuery(USERARG)),
+            Map.entry("flt", () -> new DriverFastestLapTime().executeQuery(USERARG)),
             Map.entry("con", () -> new DriverConstructors().executeQuery(USERARG)),
             Map.entry("pod", () -> new DriverPodium().executeQuery(USERARG)),
             Map.entry("clear", () -> Prompter.ClearConsole()),
@@ -91,6 +92,9 @@ public class DriverQueryServices extends QueryServices {
 
         // get driver bio info and set driver class
         new SelectDriverByID().executeQuery(driverId);
+
+        // fastest speed
+        new DriverFastestSpeed().executeQuery(driverId);
 
         // get fastest lap info and set driver class
         new FastestPitStops().executeQuery(driverId);
