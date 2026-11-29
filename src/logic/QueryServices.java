@@ -88,7 +88,7 @@ public class QueryServices {
         System.out.println("0              - Danger and Attrition Query");
         System.out.println("1              - Average Lap Time by Circuit Query");
         System.out.println("2              - Fastest Pit Stops");
-        System.out.println("3 <name>       - search driver leave <name> blank to display all drivers");
+        System.out.println("3 <name>       - search driver with name matching <name>");
     }
 
     // create tables

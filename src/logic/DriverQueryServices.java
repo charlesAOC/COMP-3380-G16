@@ -26,11 +26,6 @@ public class DriverQueryServices extends QueryServices {
     // class prop to hold ID. makes driver querying easier
     protected static String ID = null;
 
-    // true if ID is not null
-    protected static boolean IsSet() {
-        return ID != null;
-    }
-
     /**
      * Map to organise queries
      * Key -> console command
@@ -39,14 +34,14 @@ public class DriverQueryServices extends QueryServices {
     private static final Map<String, Runnable> map = Map.ofEntries(
             Map.entry("h", () -> printHelp()),
             Map.entry("search", () -> new SearchDriver().executeQuery(USERARG)),
-            Map.entry("set", () -> SetDriverID(USERARG)),
+            Map.entry("set", () -> SetID(USERARG)),
             Map.entry("bio", () -> DisplayDriverBio(IsSet() ? ID : USERARG)),
             Map.entry("fin", () -> new DriverFinishPos().executeQuery(IsSet() ? ID : USERARG)),
             Map.entry("flt", () -> new DriverFastestLapTime().executeQuery(IsSet() ? ID : USERARG)),
             Map.entry("con", () -> new DriverConstructors().executeQuery(IsSet() ? ID : USERARG)),
             Map.entry("pod", () -> new DriverPodium().executeQuery(IsSet() ? ID : USERARG)),
             Map.entry("clear", () -> Prompter.ClearConsole()),
-            Map.entry("back", () -> LeaveDriverMode()));
+            Map.entry("back", () -> LeaveMode()));
 
     /**
      * method eecute UI commands.
@@ -100,7 +95,7 @@ public class DriverQueryServices extends QueryServices {
     private static void DisplayDriverBio(String driverId) {
 
         if (!Strings.IsValidCell(driverId)) {
-            System.out.println("Please pass a valid driverId, Search for driver id with 'search'...");
+            Prompter.PromptInvalidArgs();
             return;
         }
 
@@ -126,29 +121,48 @@ public class DriverQueryServices extends QueryServices {
     /**
      * save a driverId in memory for quicker querying
      * 
-     * @param driverId id to store in memory
+     * @param id id to store in memory
      */
-    private static void SetDriverID(String driverId) {
+    protected static void SetID(String id) {
+        SetID(id, UserInterface.getUIMode().getPrompt());
+    }
+
+    /**
+     * save a driverId in memory for quicker querying
+     * 
+     * @param id     id to store in memory
+     * @param uiMode current UIMOde
+     */
+    protected static void SetID(String id, String uiMode) {
 
         // prompt user
-        if (Strings.IsValidCell(driverId)) {
-            System.out.println("driverId: <" + driverId + "> has been saved in memory.");
-            System.out.println("driverId no longer needs to be passed with each command.");
-            System.out.println("Enter 'set' with NO driverId to unset.");
+        if (Strings.IsValidCell(id)) {
+            System.out.println(uiMode + ": <" + id + "> has been saved in memory.");
+            System.out.println(uiMode + " no longer needs to be passed with each command.");
+            System.out.println("Enter 'set' with NO %s to unset.".formatted(uiMode));
         } else {
-            System.out.println("driverId: <" + ID + "> has been removed from memory.");
+            System.out.println(uiMode + ": <" + ID + "> has been removed from memory.");
         }
 
         // set prop
-        ID = driverId;
+        ID = id;
+    }
+
+    /**
+     * check if the ID was set
+     * 
+     * @return true if ID is not null
+     */
+    protected static boolean IsSet() {
+        return ID != null;
     }
 
     /**
      * leave driver profile mode.
      * back to default mode
      */
-    private static void LeaveDriverMode() {
-        System.out.println("Leaving driver mode...");
+    protected static void LeaveMode() {
+        System.out.println("Leaving %s mode...".formatted(UserInterface.getUIMode().getDisplay()));
         System.out.println("Type h for help.");
         UserInterface.SetUIMode(UIMode.DEFAULT);
     }

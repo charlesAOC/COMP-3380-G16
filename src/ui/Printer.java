@@ -70,8 +70,12 @@ public class Printer {
      * header for the driver bio display
      */
     public static void PrintBioHeader() {
+        // set header
+        String header = UserInterface.getUIMode().getDisplay().toUpperCase() + "BIO";
+
+        // display header
         PirntBioFooter();
-        System.out.println(String.format("| %-57s|", "Driver Details"));
+        System.out.println(String.format("| %-57s|", header));
         PirntBioFooter();
     }
 

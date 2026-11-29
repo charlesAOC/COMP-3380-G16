@@ -31,7 +31,7 @@ public class DriverConstructors extends Query {
 
         // handle invalid inputs
         if (!Strings.IsValidCell(driverId)) {
-            System.out.println("Please pass a valid driverId, Search for driver id with 'search'...");
+            Prompter.PromptInvalidArgs();
             return;
         }
 
