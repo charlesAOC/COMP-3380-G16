@@ -27,15 +27,10 @@ public class DropTable {
         String str = "DROP TABLE IF EXISTS %s.%s;".formatted(username, tableName);
 
         // create connection
-        try (Connection connection = DBConnection.GetConnection()) {
+        Connection connection = DBConnection.GetConnection();
 
-            // execute query
-            Statement stmt = connection.createStatement();
-            stmt.executeUpdate(str);
-
-        } catch (SQLException e) {
-            System.out.println(e.getMessage());
-        }
-
+        // execute query
+        Statement stmt = connection.createStatement();
+        stmt.executeUpdate(str);
     }
 }

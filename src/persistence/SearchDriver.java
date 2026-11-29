@@ -66,9 +66,9 @@ public class SearchDriver extends Query {
                 ORDER BY forename;
                                 """.formatted(table(TableName.DRIVER));
 
-        try (Connection connection = DBConnection.GetConnection()) {
+        Connection connection = DBConnection.GetConnection();
 
-            PreparedStatement stmt = connection.prepareStatement(str);
+        try (PreparedStatement stmt = connection.prepareStatement(str)) {
 
             // set prepared statement params
             stmt.setString(1, "%" + searchTerm + "%");

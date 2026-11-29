@@ -24,21 +24,15 @@ public class SelectAll {
      */
     public static ResultSet SelectAllFromTable(String tableName) throws SQLException {
         String userName = AccountHelper.getUsername();
-        ResultSet res = null;
 
         // select statement
         String str = "SELECT * FROM %s.%s;".formatted(userName, tableName);
 
         // get connection and create statement
-        try (Connection connection = DBConnection.GetConnection()) {
-            Statement statement = connection.createStatement();
+        Connection connection = DBConnection.GetConnection();
+        Statement statement = connection.createStatement();
 
-            // execute query, return results
-            res = statement.executeQuery(str);
-        } catch (SQLException e) {
-            System.out.println(e.getMessage());
-        }
-
-        return res;
+        // execute query, return results
+        return statement.executeQuery(str);
     }
 }
