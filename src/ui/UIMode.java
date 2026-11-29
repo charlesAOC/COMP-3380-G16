@@ -27,11 +27,20 @@ public enum UIMode {
         return cursor;
     }
 
+    /**
+     * [constructor, driver]
+     * 
+     * @return display for UI
+     */
     public String getDisplay() {
         return display;
     }
 
-    // prompt for the UI
+    /**
+     * [constructorId, driverId]
+     * 
+     * @return prompt for UI
+     */
     public String getPrompt() {
         return display + "Id";
     }

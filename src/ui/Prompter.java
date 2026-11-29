@@ -54,6 +54,18 @@ public class Prompter {
     }
 
     /**
+     * Prompt for invalid argument
+     */
+    public static void PromptInvalidArgs() {
+
+        // set header
+        String header = UserInterface.getUIMode().getDisplay();
+
+        System.out.println(String.format("Please pass a valid %sId, Search for %<s id with 'search'...", header));
+
+    }
+
+    /**
      * clears the console
      */
     public static void ClearConsole() {

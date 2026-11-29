@@ -2,6 +2,9 @@ package logic;
 
 import java.util.Map;
 
+import logic.util.Strings;
+import persistence.SelectConstructorByID;
+import ui.Printer;
 import ui.Prompter;
 
 /**
@@ -19,7 +22,7 @@ public class ConstructorQueryServices extends DriverQueryServices {
             Map.entry("h", () -> printHelp()),
             Map.entry("set", () -> SetID(USERARG)),
             // Map.entry("search", () -> new SearchDriver().executeQuery(USERARG)),
-            // Map.entry("bio", () -> DisplayDriverBio(IsSet() ? DRIVERID : USERARG)),
+            Map.entry("bio", () -> DisplayConstructorBio(IsSet() ? ID : USERARG)),
             Map.entry("clear", () -> Prompter.ClearConsole()),
             Map.entry("back", () -> LeaveMode()));
 
@@ -63,6 +66,29 @@ public class ConstructorQueryServices extends DriverQueryServices {
         // System.out.println("bio <driverId> - Display bio for driver with driverId
         // <driverId>");
         System.out.println();
+    }
+
+    /**
+     * Dispay the bio for a constructor
+     * constructorId, constructorRed, name, nationality
+     * 
+     * @param id for constructor to display bio
+     */
+    private static void DisplayConstructorBio(String id) {
+
+        if (!Strings.IsValidCell(id)) {
+            Prompter.PromptInvalidArgs();
+            return;
+        }
+
+        // print header for bio
+        Printer.PrintBioHeader();
+
+        // display constructor id
+        new SelectConstructorByID().executeQuery(id);
+
+        // print footer
+        Printer.PirntBioFooter();
     }
 
 }
