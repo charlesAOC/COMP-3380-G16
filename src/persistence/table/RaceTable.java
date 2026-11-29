@@ -15,12 +15,12 @@ import java.sql.Time;
 
 import logic.AccountHelper;
 import logic.DBConnection;
-import logic.Pagination;
 import logic.TableName;
 import logic.util.Constants;
 import logic.util.Strings;
 import persistence.DropTable;
 import persistence.SelectAll;
+import ui.Pagination;
 import ui.Printer;
 import ui.util.TabData;
 

@@ -13,11 +13,11 @@ import java.sql.Statement;
 
 import logic.AccountHelper;
 import logic.DBConnection;
-import logic.Pagination;
 import logic.TableName;
 import logic.util.Constants;
 import persistence.DropTable;
 import persistence.SelectAll;
+import ui.Pagination;
 import ui.Printer;
 import ui.util.TabData;
 

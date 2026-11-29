@@ -1,8 +1,8 @@
-package logic;
+package ui;
 
 import java.util.Scanner;
 
-import ui.Printer;
+import logic.ScannerHelper;
 import ui.util.TabData;
 
 /**
