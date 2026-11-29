@@ -25,7 +25,7 @@ public class DriverFinishPos extends Query {
     }
 
     /**
-     * Get the total number a times a driver finishes 1st, 2nd, or 3rd
+     * Get the total number of times a driver finished in each position
      * 
      * args - [driverId, position]
      * 

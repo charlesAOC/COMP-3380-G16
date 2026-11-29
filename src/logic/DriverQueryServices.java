@@ -9,6 +9,7 @@ import persistence.DriverFinishPos;
 import persistence.DriverPodium;
 import persistence.SearchDriver;
 import persistence.SelectDriverByID;
+import ui.Printer;
 import ui.Prompter;
 import ui.UIMode;
 import ui.UserInterface;
@@ -71,7 +72,7 @@ public class DriverQueryServices extends QueryServices {
         System.out.println("q                     - Quit");
         System.out.println("search <name>         - search for drivers with <name> in their first/last name");
         System.out.println("bio <driverId>        - Display bio for driver with driverId <driverId>");
-        System.out.println("fin <driverId>        - Display driver finish position counts driverId <driverId>");
+        System.out.println("fin <driverId>        - Display finish position counts for <driverId>");
         System.out.println("flt <driverId>        - Display fastest lap times for <driverId> on each circuit");
         System.out.println("con <driverId>        - Display all constructors <driverId> has raced for");
         System.out.println("pod <driverId>        - Display all podium appearances for <driverId>");
@@ -85,15 +86,17 @@ public class DriverQueryServices extends QueryServices {
      */
     private static void DisplayDriverBio(String driverId) {
 
+        // print header for bio
+        Printer.PrintBioHeader();
+
         // get driver bio info and set driver class
         new SelectDriverByID().executeQuery(driverId);
 
         // get fastest lap info and set driver class
         new FastestPitStops().executeQuery(driverId);
 
-        // display driver bio
-        Driver.DisplayDriverBio();
-
+        // print footer
+        Printer.PirntBioFooter();
     }
 
     /**

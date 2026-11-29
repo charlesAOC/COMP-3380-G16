@@ -8,7 +8,6 @@ import java.sql.Statement;
 
 import logic.AccountHelper;
 import logic.DBConnection;
-import logic.Driver;
 import logic.TableName;
 import logic.util.Strings;
 import ui.Pagination;
@@ -143,7 +142,7 @@ public class FastestPitStops extends Query {
 
             // get the result | set fastest pit stop for user
             while (res.next()) {
-                Driver.SetFastestPitStop(res.getInt(1));
+                Printer.PrintBioRow("Fastest Pit Stop", res.getInt(1) + " ms");
             }
 
         } catch (SQLException | NumberFormatException e) {
