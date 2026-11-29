@@ -2,6 +2,7 @@ package ui;
 
 import java.util.Scanner;
 
+import logic.ConstructorQueryServices;
 import logic.DriverQueryServices;
 import logic.QueryServices;
 import logic.ScannerHelper;
@@ -42,10 +43,12 @@ public class UserInterface {
 
             // execute query with args
             boolean cmdExecuted;
-            if (UI_MODE == UIMode.DEFAULT) {
-                cmdExecuted = QueryServices.Execute(command, arg);
-            } else {
+            if (UI_MODE == UIMode.DRIVER) {
                 cmdExecuted = DriverQueryServices.Execute(command, arg);
+            } else if (UI_MODE == UIMode.CONSTRUCTOR) {
+                cmdExecuted = ConstructorQueryServices.Execute(command, arg);
+            } else {
+                cmdExecuted = QueryServices.Execute(command, arg);
             }
 
             // set msg if no command found | otherwise null

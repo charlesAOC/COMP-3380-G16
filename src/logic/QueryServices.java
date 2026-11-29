@@ -33,6 +33,7 @@ public class QueryServices {
             Map.entry("2", () -> new FastestPitStops().executeQuery()),
             Map.entry("3", () -> new SearchDriver().executeQuery(USERARG)),
             Map.entry("driver", () -> EnterDriverMode()),
+            Map.entry("con", () -> EnterConstructorMode()),
             Map.entry("create", () -> CreateTables()),
             Map.entry("insert", () -> InsertData()),
             Map.entry("select", () -> SelectData(USERARG)),
@@ -71,6 +72,7 @@ public class QueryServices {
         System.out.println("Available commands:");
         System.out.println("h              - Display help");
         System.out.println("driver         - Enter Driver profile mode");
+        System.out.println("con            - Enter Constructor profile mode");
         System.out.println("create         - Create tables");
         System.out.println("insert         - Insert data");
         System.out.println("select <table> - Display table contents");
@@ -145,5 +147,14 @@ public class QueryServices {
         System.out.println("Entering Driver Profile Mode...");
         System.out.println("Type h for help.");
         UserInterface.SetUIMode(UIMode.DRIVER);
+    }
+
+    /**
+     * switch to constructor profile mode
+     */
+    private static void EnterConstructorMode() {
+        System.out.println("Entering Constructor Profile Mode...");
+        System.out.println("Type h for help.");
+        UserInterface.SetUIMode(UIMode.CONSTRUCTOR);
     }
 }
