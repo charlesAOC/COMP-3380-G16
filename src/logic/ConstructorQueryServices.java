@@ -3,6 +3,7 @@ package logic;
 import java.util.Map;
 
 import logic.util.Strings;
+import persistence.SearchConstructor;
 import persistence.SelectConstructorByID;
 import ui.Printer;
 import ui.Prompter;
@@ -21,7 +22,7 @@ public class ConstructorQueryServices extends DriverQueryServices {
     private static final Map<String, Runnable> map = Map.ofEntries(
             Map.entry("h", () -> printHelp()),
             Map.entry("set", () -> SetID(USERARG)),
-            // Map.entry("search", () -> new SearchDriver().executeQuery(USERARG)),
+            Map.entry("search", () -> new SearchConstructor().executeQuery(USERARG)),
             Map.entry("bio", () -> DisplayConstructorBio(IsSet() ? ID : USERARG)),
             Map.entry("clear", () -> Prompter.ClearConsole()),
             Map.entry("back", () -> LeaveMode()));
@@ -60,11 +61,10 @@ public class ConstructorQueryServices extends DriverQueryServices {
         System.out.println("back                          - Leave constructor profile mode");
         System.out.println("clear                         - Clear console");
         System.out.println("q                             - Quit");
+        System.out
+                .println("search <name>                 - search for drivers with <name> in their name/constructorRef");
         System.out.println("set <constructorId>           - Set/unset <constructorId> in memory");
-        // System.out.println("search <name> - search for drivers with <name> in their
-        // first/last name");
-        // System.out.println("bio <driverId> - Display bio for driver with driverId
-        // <driverId>");
+        System.out.println("bio <driverId>                - Display bio for driver with driverId <driverId>");
         System.out.println();
     }
 
