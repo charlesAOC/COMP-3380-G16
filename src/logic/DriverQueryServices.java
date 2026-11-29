@@ -3,6 +3,7 @@ package logic;
 import java.util.Map;
 
 import persistence.FastestPitStops;
+import persistence.DriverFinishPos;
 import persistence.SearchDriver;
 import persistence.SelectDriverByID;
 import ui.Prompter;
@@ -24,6 +25,7 @@ public class DriverQueryServices extends QueryServices {
             Map.entry("h", () -> printHelp()),
             Map.entry("search", () -> new SearchDriver().executeQuery(USERARG)),
             Map.entry("bio", () -> DisplayDriverBio(USERARG)),
+            Map.entry("fin", () -> new DriverFinishPos().executeQuery(USERARG)),
             Map.entry("clear", () -> Prompter.ClearConsole()),
             Map.entry("back", () -> LeaveDriverMode()));
 
@@ -63,6 +65,7 @@ public class DriverQueryServices extends QueryServices {
         System.out.println("q                 - Quit");
         System.out.println("search <name>     - search for drivers with <name> in their first/last name");
         System.out.println("bio <driverId>    - Display bio for driver with driverId <driverId>");
+        System.out.println("fin <driverId>    - Display driver finish position counts driverId <driverId>");
         System.out.println();
     }
 
