@@ -23,12 +23,12 @@ import ui.UserInterface;
  */
 public class DriverQueryServices extends QueryServices {
 
-    // class prop to hold driverId. makes driver querying easier
-    private static String DRIVERID = null;
+    // class prop to hold ID. makes driver querying easier
+    protected static String ID = null;
 
-    // true if DRIVERID is not null
-    private static boolean IsSet() {
-        return DRIVERID != null;
+    // true if ID is not null
+    protected static boolean IsSet() {
+        return ID != null;
     }
 
     /**
@@ -40,11 +40,11 @@ public class DriverQueryServices extends QueryServices {
             Map.entry("h", () -> printHelp()),
             Map.entry("search", () -> new SearchDriver().executeQuery(USERARG)),
             Map.entry("set", () -> SetDriverID(USERARG)),
-            Map.entry("bio", () -> DisplayDriverBio(IsSet() ? DRIVERID : USERARG)),
-            Map.entry("fin", () -> new DriverFinishPos().executeQuery(IsSet() ? DRIVERID : USERARG)),
-            Map.entry("flt", () -> new DriverFastestLapTime().executeQuery(IsSet() ? DRIVERID : USERARG)),
-            Map.entry("con", () -> new DriverConstructors().executeQuery(IsSet() ? DRIVERID : USERARG)),
-            Map.entry("pod", () -> new DriverPodium().executeQuery(IsSet() ? DRIVERID : USERARG)),
+            Map.entry("bio", () -> DisplayDriverBio(IsSet() ? ID : USERARG)),
+            Map.entry("fin", () -> new DriverFinishPos().executeQuery(IsSet() ? ID : USERARG)),
+            Map.entry("flt", () -> new DriverFastestLapTime().executeQuery(IsSet() ? ID : USERARG)),
+            Map.entry("con", () -> new DriverConstructors().executeQuery(IsSet() ? ID : USERARG)),
+            Map.entry("pod", () -> new DriverPodium().executeQuery(IsSet() ? ID : USERARG)),
             Map.entry("clear", () -> Prompter.ClearConsole()),
             Map.entry("back", () -> LeaveDriverMode()));
 
@@ -136,11 +136,11 @@ public class DriverQueryServices extends QueryServices {
             System.out.println("driverId no longer needs to be passed with each command.");
             System.out.println("Enter 'set' with NO driverId to unset.");
         } else {
-            System.out.println("driverId: <" + DRIVERID + "> has been removed from memory.");
+            System.out.println("driverId: <" + ID + "> has been removed from memory.");
         }
 
         // set prop
-        DRIVERID = driverId;
+        ID = driverId;
     }
 
     /**

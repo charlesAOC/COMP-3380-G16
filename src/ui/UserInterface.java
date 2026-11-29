@@ -2,6 +2,7 @@ package ui;
 
 import java.util.Scanner;
 
+import logic.ConstructorQueryServices;
 import logic.DriverQueryServices;
 import logic.QueryServices;
 import logic.ScannerHelper;
@@ -24,7 +25,7 @@ public class UserInterface {
         ScannerHelper.SetScanner(console);
 
         // welcome message
-        Prompter.PromtUser("Welcome! Type h for help.", false);
+        Prompter.PromtUser("Welcome! Type h for help.", UI_MODE);
 
         while (console.hasNextLine()) {
 
@@ -42,17 +43,19 @@ public class UserInterface {
 
             // execute query with args
             boolean cmdExecuted;
-            if (UI_MODE == UIMode.DEFAULT) {
-                cmdExecuted = QueryServices.Execute(command, arg);
-            } else {
+            if (UI_MODE == UIMode.DRIVER) {
                 cmdExecuted = DriverQueryServices.Execute(command, arg);
+            } else if (UI_MODE == UIMode.CONSTRUCTOR) {
+                cmdExecuted = ConstructorQueryServices.Execute(command, arg);
+            } else {
+                cmdExecuted = QueryServices.Execute(command, arg);
             }
 
             // set msg if no command found | otherwise null
             String msg = !cmdExecuted ? "Unknown command. Type h for help." : null;
 
             // next command
-            Prompter.PromtUser(msg, UI_MODE == UIMode.DRIVER);
+            Prompter.PromtUser(msg, UI_MODE);
         }
 
         console.close();
