@@ -3,6 +3,7 @@ package logic;
 import java.util.Map;
 
 import persistence.FastestPitStops;
+import persistence.DriverFastestLap;
 import persistence.DriverFinishPos;
 import persistence.SearchDriver;
 import persistence.SelectDriverByID;
@@ -26,6 +27,7 @@ public class DriverQueryServices extends QueryServices {
             Map.entry("search", () -> new SearchDriver().executeQuery(USERARG)),
             Map.entry("bio", () -> DisplayDriverBio(USERARG)),
             Map.entry("fin", () -> new DriverFinishPos().executeQuery(USERARG)),
+            Map.entry("flt", () -> new DriverFastestLap().executeQuery(USERARG)),
             Map.entry("clear", () -> Prompter.ClearConsole()),
             Map.entry("back", () -> LeaveDriverMode()));
 
@@ -59,13 +61,14 @@ public class DriverQueryServices extends QueryServices {
     // print the help prompt
     private static void printHelp() {
         System.out.println("Available commands:");
-        System.out.println("h                 - Display list of commands");
-        System.out.println("back              - Leave driver profile mode");
-        System.out.println("clear             - Clear console");
-        System.out.println("q                 - Quit");
-        System.out.println("search <name>     - search for drivers with <name> in their first/last name");
-        System.out.println("bio <driverId>    - Display bio for driver with driverId <driverId>");
-        System.out.println("fin <driverId>    - Display driver finish position counts driverId <driverId>");
+        System.out.println("h                     - Display list of commands");
+        System.out.println("back                  - Leave driver profile mode");
+        System.out.println("clear                 - Clear console");
+        System.out.println("q                     - Quit");
+        System.out.println("search <name>         - search for drivers with <name> in their first/last name");
+        System.out.println("bio <driverId>        - Display bio for driver with driverId <driverId>");
+        System.out.println("fin <driverId>        - Display driver finish position counts driverId <driverId>");
+        System.out.println("flt <driverId>        - Display fastest lap times for <driverId> on each circuit");
         System.out.println();
     }
 
