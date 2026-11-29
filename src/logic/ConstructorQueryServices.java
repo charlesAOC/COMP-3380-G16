@@ -59,9 +59,11 @@ public class ConstructorQueryServices extends DriverQueryServices {
         System.out.println("back                  - Leave driver profile mode");
         System.out.println("clear                 - Clear console");
         System.out.println("q                     - Quit");
-        System.out.println("search <name>         - search for drivers with <name> in their first/last name");
-        System.out.println("set <driverId>        - Set/unset <driverId> in memory");
-        System.out.println("bio <driverId>        - Display bio for driver with driverId <driverId>");
+        // System.out.println("search <name> - search for drivers with <name> in their
+        // first/last name");
+        // System.out.println("set <driverId> - Set/unset <driverId> in memory");
+        // System.out.println("bio <driverId> - Display bio for driver with driverId
+        // <driverId>");
         System.out.println();
     }
 
