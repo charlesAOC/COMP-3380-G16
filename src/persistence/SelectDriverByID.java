@@ -9,6 +9,7 @@ import logic.DBConnection;
 import logic.TableName;
 import logic.util.Strings;
 import ui.Printer;
+import ui.Prompter;
 
 /**
  * SelectDriverByID
@@ -25,7 +26,7 @@ public class SelectDriverByID extends Query {
 
         // handle invalid inputs
         if (!Strings.IsValidCell(driverId)) {
-            System.out.println("Please pass a valid driverId, Search for driver id with 'search'...");
+            Prompter.PromptInvalidArgs();
             return;
         }
 
