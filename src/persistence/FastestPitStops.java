@@ -6,7 +6,6 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
-import logic.AccountHelper;
 import logic.DBConnection;
 import logic.TableName;
 import logic.util.Strings;
@@ -22,15 +21,8 @@ import ui.util.TabData;
  */
 public class FastestPitStops extends Query {
 
-    String driver = TableName.DRIVER.getTableName();
-    String pitStop = TableName.PIT_STOP.getTableName();
-    String race = TableName.RACE.getTableName();
-
     @Override
     public void executeQuery() {
-
-        // fetch username
-        String username = AccountHelper.GetUsername();
 
         String str = """
                 SELECT   driver.driverId,
@@ -38,15 +30,16 @@ public class FastestPitStops extends Query {
                          driver.surname,
                          race.year,
                          pit.milliseconds
-                FROM     %1$s.%2$s AS driver
+                FROM     %s AS driver
                          INNER JOIN
-                         %1$s.%3$s AS pit
+                         %s AS pit
                          ON driver.driverId = pit.driverId
                          INNER JOIN
-                         %1$s.%4$s AS race
+                         %s AS race
                          ON race.raceId = pit.raceId
                 ORDER BY pit.milliseconds;
-                                """.formatted(username, driver, pitStop, race);
+                                """.formatted(table(TableName.DRIVER), table(TableName.PIT_STOP),
+                table(TableName.RACE));
 
         // init connection
         try (Connection connection = DBConnection.GetConnection()) {
