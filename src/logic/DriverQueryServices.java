@@ -24,7 +24,7 @@ public class DriverQueryServices extends QueryServices {
             Map.entry("h", () -> printHelp()),
             Map.entry("search", () -> new SearchDriver().executeQuery(USERARG)),
             Map.entry("bio", () -> DisplayDriverBio(USERARG)),
-            Map.entry("clear", () -> Prompter.clearConsole()),
+            Map.entry("clear", () -> Prompter.ClearConsole()),
             Map.entry("back", () -> LeaveDriverMode()));
 
     /**

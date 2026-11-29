@@ -37,7 +37,7 @@ public class QueryServices {
             Map.entry("insert", () -> InsertData()),
             Map.entry("select", () -> SelectData(USERARG)),
             Map.entry("tables", () -> PrintTables()),
-            Map.entry("clear", () -> Prompter.clearConsole()));
+            Map.entry("clear", () -> Prompter.ClearConsole()));
 
     /**
      * method eecute UI commands.

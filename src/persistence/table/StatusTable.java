@@ -35,7 +35,7 @@ public class StatusTable implements F1Table {
      */
     @Override
     public void createTable() throws SQLException {
-        String username = AccountHelper.getUsername();
+        String username = AccountHelper.GetUsername();
 
         // create statement
         String str = """
@@ -75,7 +75,7 @@ public class StatusTable implements F1Table {
                     status
                 )
                 VALUES (?, ?);
-                        """.formatted(AccountHelper.getUsername(), tableName);
+                        """.formatted(AccountHelper.GetUsername(), tableName);
         ;
 
         // prepared statement to be executed

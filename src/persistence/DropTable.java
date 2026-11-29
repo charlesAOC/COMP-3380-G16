@@ -21,7 +21,7 @@ public class DropTable {
      */
     public static void DropATable(String tableName) throws SQLException {
 
-        String username = AccountHelper.getUsername();
+        String username = AccountHelper.GetUsername();
 
         // sql statement
         String str = "DROP TABLE IF EXISTS %s.%s;".formatted(username, tableName);

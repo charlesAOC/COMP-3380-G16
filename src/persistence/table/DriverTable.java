@@ -36,7 +36,7 @@ public class DriverTable implements F1Table {
      */
     @Override
     public void createTable() throws SQLException {
-        String username = AccountHelper.getUsername(); // get the username for the session
+        String username = AccountHelper.GetUsername(); // get the username for the session
 
         // create statement for driver table
         String str = """
@@ -77,7 +77,7 @@ public class DriverTable implements F1Table {
                     nationality
                 )
                 VALUES (?, ?, ?, ?, ?, ?);
-                        """.formatted(AccountHelper.getUsername(), tableName);
+                        """.formatted(AccountHelper.GetUsername(), tableName);
         ;
 
         // prepared statement to be executed

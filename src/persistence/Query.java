@@ -31,6 +31,6 @@ public abstract class Query {
      * @return string respresenting the SQL server table name
      */
     protected String table(TableName tableName) {
-        return AccountHelper.getUsername() + "." + tableName.getTableName();
+        return AccountHelper.GetUsername() + "." + tableName.getTableName();
     }
 }

@@ -15,12 +15,12 @@ import java.sql.Time;
 
 import logic.AccountHelper;
 import logic.DBConnection;
-import logic.Pagination;
 import logic.TableName;
 import logic.util.Constants;
 import logic.util.Strings;
 import persistence.DropTable;
 import persistence.SelectAll;
+import ui.Pagination;
 import ui.Printer;
 import ui.util.TabData;
 
@@ -39,7 +39,7 @@ public class RaceTable implements F1Table {
      */
     @Override
     public void createTable() throws SQLException {
-        String username = AccountHelper.getUsername(); // get the username for the session
+        String username = AccountHelper.GetUsername(); // get the username for the session
         String circuitTable = TableName.CIRCUIT.getTableName();
 
         // create statement for race table
@@ -83,7 +83,7 @@ public class RaceTable implements F1Table {
                     time
                 )
                 VALUES (?, ?, ?, ?, ?, ?, ?);
-                        """.formatted(AccountHelper.getUsername(), tableName);
+                        """.formatted(AccountHelper.GetUsername(), tableName);
         ;
 
         // prepared statement to be executed

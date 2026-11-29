@@ -9,9 +9,9 @@ import java.sql.Statement;
 import logic.AccountHelper;
 import logic.DBConnection;
 import logic.Driver;
-import logic.Pagination;
 import logic.TableName;
 import logic.util.Strings;
+import ui.Pagination;
 import ui.Printer;
 import ui.Prompter;
 import ui.util.TabData;
@@ -31,7 +31,7 @@ public class FastestPitStops extends Query {
     public void executeQuery() {
 
         // fetch username
-        String username = AccountHelper.getUsername();
+        String username = AccountHelper.GetUsername();
 
         String str = """
                 SELECT   driver.driverId,

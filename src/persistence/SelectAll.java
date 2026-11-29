@@ -23,7 +23,7 @@ public class SelectAll {
      * @throws SQLException
      */
     public static ResultSet SelectAllFromTable(String tableName) throws SQLException {
-        String userName = AccountHelper.getUsername();
+        String userName = AccountHelper.GetUsername();
 
         // select statement
         String str = "SELECT * FROM %s.%s;".formatted(userName, tableName);

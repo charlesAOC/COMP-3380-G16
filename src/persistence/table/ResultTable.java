@@ -13,13 +13,13 @@ import java.sql.Statement;
 
 import logic.AccountHelper;
 import logic.DBConnection;
-import logic.Pagination;
 import logic.TableName;
 import logic.util.Constants;
 import logic.util.Strings;
 import logic.util.TimeConverter;
 import persistence.DropTable;
 import persistence.SelectAll;
+import ui.Pagination;
 import ui.Printer;
 import ui.util.TabData;
 
@@ -38,7 +38,7 @@ public class ResultTable implements F1Table {
      */
     @Override
     public void createTable() throws SQLException {
-        String username = AccountHelper.getUsername(); // get the username for the session
+        String username = AccountHelper.GetUsername(); // get the username for the session
         String raceTable = TableName.RACE.getTableName();
         String driverTable = TableName.DRIVER.getTableName();
         String constructorTable = TableName.CONSTRUCTOR.getTableName();
@@ -103,7 +103,7 @@ public class ResultTable implements F1Table {
                     statusId
                 )
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
-                        """.formatted(AccountHelper.getUsername(), tableName);
+                        """.formatted(AccountHelper.GetUsername(), tableName);
         ;
 
         // prepared statement to be executed

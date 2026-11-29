@@ -12,10 +12,10 @@ public class UserInterface {
     private static UIMode UI_MODE = UIMode.DEFAULT;
 
     // run the user interface
-    public static void runConsole() {
+    public static void RunConsole() {
 
         // clear the console for better UX
-        Prompter.clearConsole();
+        Prompter.ClearConsole();
 
         // init scanner and prompt user
         Scanner console = new Scanner(System.in);
