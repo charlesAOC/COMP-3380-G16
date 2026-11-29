@@ -8,6 +8,8 @@ import persistence.DangerAndAttribution;
 import persistence.FastestPitStops;
 import persistence.SearchDriver;
 import ui.Prompter;
+import ui.UIMode;
+import ui.UserInterface;
 
 /**
  * QueryServices.
@@ -16,9 +18,7 @@ import ui.Prompter;
 public class QueryServices {
 
     // static store for user passed arguments
-    private static String USERARG;
-
-    // hash map to organise queries
+    protected static String USERARG;
 
     /**
      * Map to organise queries
@@ -32,6 +32,7 @@ public class QueryServices {
             Map.entry("1", () -> new AvgLapByCircuit().executeQuery()),
             Map.entry("2", () -> new FastestPitStops().executeQuery()),
             Map.entry("3", () -> new SearchDriver().executeQuery(USERARG)),
+            Map.entry("driver", () -> UserInterface.SetUIMode(UIMode.DRIVER)),
             Map.entry("create", () -> CreateTables()),
             Map.entry("insert", () -> InsertData()),
             Map.entry("select", () -> SelectData(USERARG)),
@@ -69,13 +70,14 @@ public class QueryServices {
     private static void printHelp() {
         System.out.println("Available commands:");
         System.out.println("h              - Display help");
+        System.out.println("driver         - Enter Driver profile mode");
         System.out.println("create         - Create tables");
         System.out.println("insert         - Insert data");
         System.out.println("select <table> - Display table contents");
         System.out.println("tables         - List available tables");
         System.out.println("Queries        -List of available queries");
         System.out.println("clear          -clear the terminal");
-        System.out.println("q          - Quit");
+        System.out.println("q              - Quit");
     }
 
     // print the list of queries
