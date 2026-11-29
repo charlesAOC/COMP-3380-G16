@@ -149,6 +149,7 @@ public class DriverQueryServices extends QueryServices {
      */
     private static void LeaveDriverMode() {
         System.out.println("Leaving driver mode...");
+        System.out.println("Type h for help.");
         UserInterface.SetUIMode(UIMode.DEFAULT);
     }
 }

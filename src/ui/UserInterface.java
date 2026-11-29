@@ -24,7 +24,7 @@ public class UserInterface {
         ScannerHelper.SetScanner(console);
 
         // welcome message
-        Prompter.PromtUser("Welcome! Type h for help.");
+        Prompter.PromtUser("Welcome! Type h for help.", false);
 
         while (console.hasNextLine()) {
 
@@ -52,7 +52,7 @@ public class UserInterface {
             String msg = !cmdExecuted ? "Unknown command. Type h for help." : null;
 
             // next command
-            Prompter.PromtUser(msg);
+            Prompter.PromtUser(msg, UI_MODE == UIMode.DRIVER);
         }
 
         console.close();
