@@ -11,8 +11,8 @@ import java.sql.SQLException;
  */
 public class DBConnection {
 
-    // connection to database
-    private static Connection Connection;
+    // connectionion url
+    private static String ConnectionURL;
 
     /**
      * Factory method for initializing DB connection
@@ -22,12 +22,12 @@ public class DBConnection {
      * @throws SQLException for any sql exections while creating the connection
      */
     public static Connection InitConnection(String connectionURL) throws SQLException {
-        Connection = DriverManager.getConnection(connectionURL);
-        return Connection;
+        ConnectionURL = connectionURL;
+        return DriverManager.getConnection(connectionURL);
     }
 
     // getter for connection
-    public static Connection GetConnection() {
-        return Connection;
+    public static Connection GetConnection() throws SQLException {
+        return InitConnection(ConnectionURL);
     }
 }
