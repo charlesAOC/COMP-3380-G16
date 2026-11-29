@@ -6,6 +6,7 @@ import persistence.FastestPitStops;
 import persistence.DriverConstructors;
 import persistence.DriverFastestLap;
 import persistence.DriverFinishPos;
+import persistence.DriverPodium;
 import persistence.SearchDriver;
 import persistence.SelectDriverByID;
 import ui.Prompter;
@@ -30,6 +31,7 @@ public class DriverQueryServices extends QueryServices {
             Map.entry("fin", () -> new DriverFinishPos().executeQuery(USERARG)),
             Map.entry("flt", () -> new DriverFastestLap().executeQuery(USERARG)),
             Map.entry("con", () -> new DriverConstructors().executeQuery(USERARG)),
+            Map.entry("pod", () -> new DriverPodium().executeQuery(USERARG)),
             Map.entry("clear", () -> Prompter.ClearConsole()),
             Map.entry("back", () -> LeaveDriverMode()));
 
@@ -72,6 +74,7 @@ public class DriverQueryServices extends QueryServices {
         System.out.println("fin <driverId>        - Display driver finish position counts driverId <driverId>");
         System.out.println("flt <driverId>        - Display fastest lap times for <driverId> on each circuit");
         System.out.println("con <driverId>        - Display all constructors <driverId> has raced for");
+        System.out.println("pod <driverId>        - Display all podium appearances for <driverId>");
         System.out.println();
     }
 

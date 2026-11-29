@@ -36,7 +36,7 @@ public class DriverConstructors extends Query {
         String driverId = args[0].trim();
 
         String str = """
-                SELECT   d.driverId,
+                SELECT DISTINCT d.driverId,
                          c.name
                 FROM     %s AS d
                          INNER JOIN
@@ -45,8 +45,8 @@ public class DriverConstructors extends Query {
                          INNER JOIN
                          %s AS c
                          ON r.constructorId = c.constructorId
-                WHERE    d.driverId = ?
-                GROUP BY d.driverId, c.name, c.constructorId;""".formatted(table(TableName.DRIVER),
+                WHERE    d.driverId = ?;
+                """.formatted(table(TableName.DRIVER),
                 table(TableName.RESULT), table(TableName.CONSTRUCTOR));
 
         Connection connection = DBConnection.GetConnection();
