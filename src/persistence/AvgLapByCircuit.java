@@ -18,7 +18,6 @@ public class AvgLapByCircuit extends Query {
 
     @Override
     public void executeQuery() {
-        Connection connection = DBConnection.GetConnection();
 
         String query = "SELECT ci.name AS circuit_name, " +
                 "AVG(CAST(l.milliseconds AS FLOAT)) AS avg_lap_milliseconds " +
@@ -28,7 +27,8 @@ public class AvgLapByCircuit extends Query {
                 "GROUP BY ci.circuitId, ci.name " +
                 "ORDER BY avg_lap_milliseconds ASC";
 
-        try (PreparedStatement stmt = connection.prepareStatement(query)) {
+        try (Connection connection = DBConnection.GetConnection()) {
+            PreparedStatement stmt = connection.prepareStatement(query);
             ResultSet rs = stmt.executeQuery();
 
             // output configuration

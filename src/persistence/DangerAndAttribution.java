@@ -18,7 +18,6 @@ public class DangerAndAttribution extends Query {
 
     @Override
     public void executeQuery() {
-        Connection connection = DBConnection.GetConnection();
 
         String query = "SELECT ci.name AS circuit_name, COUNT(r.resultId) AS total_dnfs " +
                 "FROM " + table(TableName.RESULT) + " r " +
@@ -28,7 +27,10 @@ public class DangerAndAttribution extends Query {
                 "WHERE s.status != 'Finished' AND s.status NOT LIKE '+%' " +
                 "GROUP BY ci.circuitId, ci.name " +
                 "ORDER BY total_dnfs DESC";
-        try (PreparedStatement stmt = connection.prepareStatement(query)) {
+
+        // init connection
+        try (Connection connection = DBConnection.GetConnection()) {
+            PreparedStatement stmt = connection.prepareStatement(query);
             ResultSet rs = stmt.executeQuery();
 
             // output configuration
