@@ -9,6 +9,7 @@ import persistence.DriverFinishPos;
 import persistence.DriverPodium;
 import persistence.SearchDriver;
 import persistence.SelectDriverByID;
+import ui.Printer;
 import ui.Prompter;
 import ui.UIMode;
 import ui.UserInterface;
@@ -85,15 +86,17 @@ public class DriverQueryServices extends QueryServices {
      */
     private static void DisplayDriverBio(String driverId) {
 
+        // print header for bio
+        Printer.PrintBioHeader();
+
         // get driver bio info and set driver class
         new SelectDriverByID().executeQuery(driverId);
 
         // get fastest lap info and set driver class
         new FastestPitStops().executeQuery(driverId);
 
-        // display driver bio
-        Driver.DisplayDriverBio();
-
+        // print footer
+        Printer.PirntBioFooter();
     }
 
     /**

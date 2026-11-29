@@ -6,9 +6,9 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 
 import logic.DBConnection;
-import logic.Driver;
 import logic.TableName;
 import logic.util.Strings;
+import ui.Printer;
 
 /**
  * SelectDriverByID
@@ -50,12 +50,12 @@ public class SelectDriverByID extends Query {
 
             // get the result | set driver bio info
             while (res.next()) {
-                Driver.SetId(res.getInt(1));
-                Driver.SetRef(res.getString(2));
-                Driver.SetFirstName(res.getString(3));
-                Driver.SetLastName(res.getString(4));
-                Driver.SetDob(res.getString(5));
-                Driver.SetNationality(res.getString(6));
+                Printer.PrintBioRow("driverId", res.getInt(1) + "");
+                Printer.PrintBioRow("First Name", res.getString(2));
+                Printer.PrintBioRow("Last Name", res.getString(3));
+                Printer.PrintBioRow("Driver Ref", res.getString(4));
+                Printer.PrintBioRow("Date of Birth", res.getString(5));
+                Printer.PrintBioRow("Nationality", res.getString(6));
             }
 
         } catch (SQLException | NumberFormatException e) {

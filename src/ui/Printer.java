@@ -67,6 +67,32 @@ public class Printer {
     }
 
     /**
+     * header for the driver bio display
+     */
+    public static void PrintBioHeader() {
+        PirntBioFooter();
+        System.out.println(String.format("|%-42s|", "Driver Details"));
+        PirntBioFooter();
+    }
+
+    /**
+     * print a row for the driver bio
+     * 
+     * @param key   header for the row
+     * @param value value for the row
+     */
+    public static void PrintBioRow(String key, String value) {
+        System.out.println(String.format("|%-20s| %-20s|", key, value));
+    }
+
+    /**
+     * footer for the driver bio display
+     */
+    public static void PirntBioFooter() {
+        System.out.println("-".repeat(44));
+    }
+
+    /**
      * helper method that build the output format
      * 
      * @param colData column data to build for
