@@ -4,6 +4,7 @@ import java.util.Map;
 
 import persistence.FastestPitStops;
 import persistence.DriverConstructors;
+import persistence.DriverCurrentConstructor;
 import persistence.DriverFastestLapTime;
 import persistence.DriverFastestSpeed;
 import persistence.DriverFinishPos;
@@ -98,6 +99,9 @@ public class DriverQueryServices extends QueryServices {
 
         // get fastest lap info and set driver class
         new FastestPitStops().executeQuery(driverId);
+
+        // current constructor
+        new DriverCurrentConstructor().executeQuery(driverId);
 
         // print footer
         Printer.PirntBioFooter();
