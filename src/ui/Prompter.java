@@ -52,13 +52,13 @@ public class Prompter {
         // request the next command
         switch (uiMode) {
             case DRIVER:
-                System.out.println("driver > ");
+                System.out.print("driver > ");
                 break;
             case CONSTRUCTOR:
-                System.out.println("constructor > ");
+                System.out.print("constructor > ");
                 break;
             default:
-                System.out.println("db > ");
+                System.out.print("db > ");
                 break;
         }
     }
