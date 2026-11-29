@@ -122,11 +122,16 @@ public class QueryServices {
             System.out.println(
                     "Require a table name.");
         } else {
-            TableName table = TableName.valueOf(arg.toUpperCase());
 
             try {
+                TableName table = TableName.valueOf(arg.toUpperCase());
                 TableServices.SelectAllFrom(table);
+
+            } catch (IllegalArgumentException e) {
+                // for invalid table names
+                System.out.println("Invalid table name. Please enter 'tables' to confirm table names.");
             } catch (SQLException e) {
+                // for anything wrong with the sql
                 System.out.println(e.getMessage());
             }
 
