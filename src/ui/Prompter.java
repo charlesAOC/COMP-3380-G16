@@ -44,23 +44,13 @@ public class Prompter {
      * 
      * @param msg message to print to console
      */
-    public static void PromtUser(String msg, UIMode uiMode) {
+    public static void PromtUser(String msg) {
         if (Strings.IsValidCell(msg)) {
             System.out.println(msg);
         }
 
         // request the next command
-        switch (uiMode) {
-            case DRIVER:
-                System.out.print("driver > ");
-                break;
-            case CONSTRUCTOR:
-                System.out.print("constructor > ");
-                break;
-            default:
-                System.out.print("db > ");
-                break;
-        }
+        System.out.print(UserInterface.getUIMode().getCursor());
     }
 
     /**
@@ -70,6 +60,6 @@ public class Prompter {
         System.out.print("\033[H\033[2J");
         System.out.flush();
         System.out.println();
-        System.out.println("db > ");
+        System.out.print(UserInterface.getUIMode().getCursor());
     }
 }

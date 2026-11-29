@@ -3,8 +3,6 @@ package logic;
 import java.util.Map;
 
 import ui.Prompter;
-import ui.UIMode;
-import ui.UserInterface;
 
 /**
  * ConstructorQueryServices
@@ -19,11 +17,11 @@ public class ConstructorQueryServices extends DriverQueryServices {
      */
     private static final Map<String, Runnable> map = Map.ofEntries(
             Map.entry("h", () -> printHelp()),
+            Map.entry("set", () -> SetID(USERARG)),
             // Map.entry("search", () -> new SearchDriver().executeQuery(USERARG)),
-            // Map.entry("set", () -> SetDriverID(USERARG)),
             // Map.entry("bio", () -> DisplayDriverBio(IsSet() ? DRIVERID : USERARG)),
             Map.entry("clear", () -> Prompter.ClearConsole()),
-            Map.entry("back", () -> leaveConstructorMode()));
+            Map.entry("back", () -> LeaveMode()));
 
     /**
      * method eecute UI commands.
@@ -55,25 +53,16 @@ public class ConstructorQueryServices extends DriverQueryServices {
     // print the help prompt
     private static void printHelp() {
         System.out.println("Available commands:");
-        System.out.println("h                     - Display list of commands");
-        System.out.println("back                  - Leave driver profile mode");
-        System.out.println("clear                 - Clear console");
-        System.out.println("q                     - Quit");
+        System.out.println("h                             - Display list of commands");
+        System.out.println("back                          - Leave constructor profile mode");
+        System.out.println("clear                         - Clear console");
+        System.out.println("q                             - Quit");
+        System.out.println("set <constructorId>           - Set/unset <constructorId> in memory");
         // System.out.println("search <name> - search for drivers with <name> in their
         // first/last name");
-        // System.out.println("set <driverId> - Set/unset <driverId> in memory");
         // System.out.println("bio <driverId> - Display bio for driver with driverId
         // <driverId>");
         System.out.println();
     }
 
-    /**
-     * leave constructor profile mode.
-     * back to default mode
-     */
-    private static void leaveConstructorMode() {
-        System.out.println("Leaving constructor mode...");
-        System.out.println("Type h for help.");
-        UserInterface.SetUIMode(UIMode.DEFAULT);
-    }
 }
