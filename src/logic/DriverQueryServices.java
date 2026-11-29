@@ -2,7 +2,9 @@ package logic;
 
 import java.util.Map;
 
+import persistence.FastestPitStops;
 import persistence.SearchDriver;
+import persistence.SelectDriverByID;
 import ui.Prompter;
 import ui.UIMode;
 import ui.UserInterface;
@@ -21,6 +23,7 @@ public class DriverQueryServices extends QueryServices {
     private static final Map<String, Runnable> map = Map.ofEntries(
             Map.entry("h", () -> printHelp()),
             Map.entry("search", () -> new SearchDriver().executeQuery(USERARG)),
+            Map.entry("bio", () -> DisplayDriverBio(USERARG)),
             Map.entry("clear", () -> Prompter.clearConsole()),
             Map.entry("back", () -> LeaveDriverMode()));
 
@@ -59,7 +62,26 @@ public class DriverQueryServices extends QueryServices {
         System.out.println("clear             - Clear console");
         System.out.println("q                 - Quit");
         System.out.println("search <name>     - search for drivers with <name> in their first/last name");
+        System.out.println("bio <driverId>    - Display bio for driver with driverId <driverId>");
         System.out.println();
+    }
+
+    /**
+     * Display a bio for the Driver with the passed driverId
+     * 
+     * @param arg driverId to display
+     */
+    private static void DisplayDriverBio(String driverId) {
+
+        // get driver bio info and set driver class
+        new SelectDriverByID().executeQuery(driverId);
+
+        // get fastest lap info and set driver class
+        new FastestPitStops().executeQuery(driverId);
+
+        // display driver bio
+        Driver.DisplayDriverBio();
+
     }
 
     /**

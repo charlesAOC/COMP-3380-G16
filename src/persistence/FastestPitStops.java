@@ -134,10 +134,9 @@ public class FastestPitStops extends Query {
                                                 """.formatted(table(TableName.DRIVER), table(TableName.PIT_STOP));
 
         // init connection
-        try (Connection connection = DBConnection.GetConnection()) {
+        Connection connection = DBConnection.GetConnection();
+        try (PreparedStatement statement = connection.prepareStatement(str)) {
 
-            // init prepared statement and set params
-            PreparedStatement statement = connection.prepareStatement(str);
             statement.setInt(1, Integer.parseInt(driverId));
 
             ResultSet res = statement.executeQuery();

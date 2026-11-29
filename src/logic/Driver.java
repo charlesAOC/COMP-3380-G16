@@ -2,16 +2,36 @@ package logic;
 
 public class Driver {
 
-    private static int id;
-    private static String firstName;
-    private static String lastName;
-    private static String ref;
-    private static String dob;
-    private static String nationality;
-    private static int fastestPitStop;
-    private static int first;
-    private static int second;
-    private static int third;
+    private static Integer id = null;
+    private static String firstName = null;
+    private static String lastName = null;
+    private static String ref = null;
+    private static String dob = null;
+    private static String nationality = null;
+    private static Integer fastestPitStop = null;
+    private static Integer first = null;
+    private static Integer second = null;
+    private static Integer third = null;
+
+    public static void DisplayDriverBio() {
+        System.out.printf("""
+                Driver Details
+                --------------
+                ID:                    %d
+                First name:            %s
+                Last name:             %s
+                Ref:                   %s
+                Date of birth:         %s
+                Nationality:           %s
+                Fastest pit stop:      %d
+                First place finishes:  %d
+                Second place finishes: %d
+                Third place finishes:  %d
+                """,
+                id, firstName, lastName, ref, dob, nationality,
+                fastestPitStop, first, second, third);
+
+    }
 
     ////////////////////////////////////////////////////////////////////
     /// GETTERS
