@@ -40,6 +40,8 @@ public class SearchDriver extends Query {
      * Search driver table for any matches on the forename and surname column
      * matching the argument passed
      * 
+     * args - search term
+     * 
      * @see persistence.Query#executeQuery(java.lang.String[])
      */
     @Override
