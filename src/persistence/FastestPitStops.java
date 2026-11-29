@@ -31,7 +31,7 @@ public class FastestPitStops extends Query {
     public void executeQuery() {
 
         // fetch username
-        String username = AccountHelper.getUsername();
+        String username = AccountHelper.GetUsername();
 
         String str = """
                 SELECT   driver.driverId,

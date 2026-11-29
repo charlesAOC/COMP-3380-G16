@@ -19,7 +19,7 @@ public class Printer {
     public static int PrintHeader(TabData[] colData) {
 
         // build format
-        String format = buidFormat(colData);
+        String format = BuidFormat(colData);
 
         // extract table headers
         Object[] colHeaders = Arrays.stream(colData).map(col -> col.getHeader()).toArray();
@@ -50,7 +50,7 @@ public class Printer {
     public static void PrintRow(TabData[] colData, String[] colValues) {
 
         // format for output
-        String format = buidFormat(colData);
+        String format = BuidFormat(colData);
 
         // print out table row
         System.out.println(String.format(format, (Object[]) colValues));
@@ -72,7 +72,7 @@ public class Printer {
      * @param colData column data to build for
      * @return output format (string)
      */
-    private static String buidFormat(TabData[] colData) {
+    private static String BuidFormat(TabData[] colData) {
         // format for output
         String format = "";
 

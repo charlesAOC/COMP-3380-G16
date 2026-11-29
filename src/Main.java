@@ -53,7 +53,7 @@ public class Main {
 
         try {
             // set username
-            AccountHelper.setUsername(username);
+            AccountHelper.SetUsername(username);
 
             // initialize the connection
             Connection connection = DBConnection.InitConnection(connectionUrl);
@@ -62,7 +62,7 @@ public class Main {
             TableServices.CreateTables();
 
             // run the UI
-            UserInterface.runConsole();
+            UserInterface.RunConsole();
 
             // insert the data into tables
             // TableServices.InsertData();

@@ -35,7 +35,7 @@ public class CircuitTable implements F1Table {
      */
     @Override
     public void createTable() throws SQLException {
-        String username = AccountHelper.getUsername(); // get the username for the session
+        String username = AccountHelper.GetUsername(); // get the username for the session
 
         // create statement for circuite table
         String str = """
@@ -80,7 +80,7 @@ public class CircuitTable implements F1Table {
                     alt
                 )
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?);
-                        """.formatted(AccountHelper.getUsername(), tableName);
+                        """.formatted(AccountHelper.GetUsername(), tableName);
         ;
 
         // prepared statement to be executed
