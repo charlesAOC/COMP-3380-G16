@@ -8,7 +8,6 @@ import java.sql.Statement;
 
 import logic.DBConnection;
 import logic.TableName;
-import logic.util.Strings;
 import ui.Pagination;
 import ui.Printer;
 import ui.Prompter;
