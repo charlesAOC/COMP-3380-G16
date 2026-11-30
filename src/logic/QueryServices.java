@@ -23,6 +23,8 @@ public class QueryServices {
     // static store for user passed arguments
     protected static String USERARG;
     protected static String ID = null;
+
+    // commands requiring integer/string arguments
     private static String[] REQ_INT = {};
     private static String[] REQ_STR = { "select", "3" };
 

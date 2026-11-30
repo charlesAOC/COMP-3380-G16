@@ -13,7 +13,7 @@ import ui.Prompter;
  */
 public class ConstructorQueryServices extends DriverQueryServices {
 
-    // fields requiring integer args
+    // commands requiring integer/string arguments
     private static String[] REQ_INT = { "bio" };
     private static String[] REQ_STR = { "search" };
 
