@@ -1,9 +1,7 @@
 package logic;
 
-import java.util.Arrays;
 import java.util.Map;
 
-import logic.util.Strings;
 import persistence.SearchConstructor;
 import persistence.SelectConstructorByID;
 import ui.Printer;
@@ -23,7 +21,7 @@ public class ConstructorQueryServices extends DriverQueryServices {
      * Key -> console command
      * Value -> function corresponding to command
      */
-    private static final Map<String, Runnable> map = Map.ofEntries(
+    private static final Map<String, Runnable> MAP = Map.ofEntries(
             Map.entry("h", () -> printHelp()),
             Map.entry("set", () -> SetID(USERARG)),
             Map.entry("search", () -> new SearchConstructor().executeQuery(USERARG)),
@@ -41,44 +39,7 @@ public class ConstructorQueryServices extends DriverQueryServices {
      */
     public static boolean Execute(String cmd, String arg) {
 
-        boolean commandFound = false;
-
-        // check if command exists
-        if (map.get(cmd) != null) {
-
-            // check if its a command requiring integer ID
-            boolean mustBeNumeric = Arrays.stream(REQIURED).anyMatch(val -> val.equals(cmd));
-
-            try {
-
-                // if ID ist stored and has to be numeric. perform validation check
-                if (mustBeNumeric && !IsSet()) {
-                    Integer.parseInt(arg);
-
-                    // additional check for valid arg
-                    if (!Strings.IsValidCell(arg)) {
-                        Prompter.PromptInvalidArgs();
-                        return commandFound;
-                    }
-                }
-
-                // set static field
-                USERARG = arg;
-
-                // run command
-                map.get(cmd).run();
-
-            } catch (NumberFormatException e) {
-
-                // terminate here if args are invalid and cmd is not search
-                Prompter.PromptInvalidArgs();
-            } finally {
-
-                // set command found
-                commandFound = true;
-            }
-        }
-        return commandFound;
+        return Execute(cmd, arg, MAP, REQIURED);
     }
 
     // print the help prompt

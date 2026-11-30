@@ -33,7 +33,7 @@ public class DriverQueryServices extends QueryServices {
      * Key -> console command
      * Value -> function corresponding to command
      */
-    private static final Map<String, Runnable> map = Map.ofEntries(
+    private static final Map<String, Runnable> MAP = Map.ofEntries(
             Map.entry("h", () -> printHelp()),
             Map.entry("search", () -> new SearchDriver().executeQuery(USERARG)),
             Map.entry("set", () -> SetID(USERARG)),
@@ -46,7 +46,7 @@ public class DriverQueryServices extends QueryServices {
             Map.entry("back", () -> LeaveMode()));
 
     /**
-     * method eecute UI commands.
+     * method execute UI commands.
      * The main method that is called by the UI to perform user commands
      * 
      * @param cmd command to run
@@ -55,13 +55,26 @@ public class DriverQueryServices extends QueryServices {
      */
     public static boolean Execute(String cmd, String arg) {
 
+        // execute cmd
+        return Execute(cmd, arg, MAP, REQIURED);
+    }
+
+    /**
+     * helper method execute UI commands.
+     * The main method that is called by the UI to perform user commands
+     * 
+     * @param cmd command to run
+     * @param arg argument passed with command
+     * @return true if command was recognised and executed | false otherwise
+     */
+    protected static boolean Execute(String cmd, String arg, Map<String, Runnable> map, String[] required) {
         boolean commandFound = false;
 
         // check if command exists
         if (map.get(cmd) != null) {
 
             // check if its a command requiring integer ID
-            boolean mustBeNumeric = Arrays.stream(REQIURED).anyMatch(val -> val.equals(cmd));
+            boolean mustBeNumeric = Arrays.stream(required).anyMatch(val -> val.equals(cmd));
 
             try {
 
