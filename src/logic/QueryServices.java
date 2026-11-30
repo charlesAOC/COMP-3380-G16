@@ -23,6 +23,7 @@ public class QueryServices {
     protected static String USERARG;
     protected static String ID = null;
     private static String[] REQ_INT = {};
+    private static String[] REQ_STR = { "select", "3" };
 
     /**
      * Map to organise queries
@@ -55,7 +56,7 @@ public class QueryServices {
     public static boolean Execute(String cmd, String arg) {
 
         // return commandFound;
-        return Execute(cmd, arg, map, REQ_INT);
+        return Execute(cmd, arg, map, REQ_INT, REQ_STR);
     }
 
     /**
@@ -66,26 +67,28 @@ public class QueryServices {
      * @param arg argument passed with command
      * @return true if command was recognised and executed | false otherwise
      */
-    protected static boolean Execute(String cmd, String arg, Map<String, Runnable> map, String[] required) {
+    protected static boolean Execute(String cmd, String arg, Map<String, Runnable> map, String[] reqINT,
+            String[] reqSTR) {
         boolean commandFound = false;
 
         // check if command exists
         if (map.get(cmd) != null) {
 
-            // check if its a command requiring integer ID
-            boolean mustBeNumeric = Arrays.stream(required).anyMatch(val -> val.equals(cmd));
+            // check if its a command requiring arguments
+            boolean mustBeNumeric = Arrays.stream(reqINT).anyMatch(val -> val.equals(cmd));
+            boolean mustBeString = Arrays.stream(reqSTR).anyMatch(val -> val.equals(cmd));
 
             try {
 
-                // if ID ist stored and has to be numeric. perform validation check
+                // if ID is not stored and has to be numeric. perform validation check
                 if (mustBeNumeric && !IsSet()) {
                     Integer.parseInt(arg);
+                }
 
-                    // additional check for valid arg
-                    if (!Strings.IsValidCell(arg)) {
-                        Prompter.PromptInvalidArgs();
-                        return commandFound;
-                    }
+                // if args are required, further validation
+                if ((mustBeString || mustBeNumeric) && !Strings.IsValidCell(arg)) {
+                    Prompter.PromptInvalidArgs();
+                    return true;// exit here
                 }
 
                 // set static field
@@ -167,23 +170,17 @@ public class QueryServices {
      * @param arg table name passed as argument
      */
     private static void SelectData(String arg) {
-        if (arg.isEmpty()) {
-            System.out.println(
-                    "Require a table name.");
-        } else {
 
-            try {
-                Table table = Table.valueOf(arg.toUpperCase());
-                TableServices.SelectAllFrom(table);
+        try {
+            Table table = Table.valueOf(arg.toUpperCase());
+            TableServices.SelectAllFrom(table);
 
-            } catch (IllegalArgumentException e) {
-                // for invalid table names
-                System.out.println("Invalid table name. Please enter 'tables' to confirm table names.");
-            } catch (SQLException e) {
-                // for anything wrong with the sql
-                System.out.println(e.getMessage());
-            }
-
+        } catch (IllegalArgumentException e) {
+            // for invalid table names
+            System.out.println("Invalid table name. Please enter 'tables' to confirm table names.");
+        } catch (SQLException e) {
+            // for anything wrong with the sql
+            System.out.println(e.getMessage());
         }
     }
 
