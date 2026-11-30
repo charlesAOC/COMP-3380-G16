@@ -7,7 +7,7 @@ import java.sql.SQLException;
 import java.sql.Statement;
 
 import logic.DBConnection;
-import logic.TableName;
+import logic.Table;
 import ui.Pagination;
 import ui.Printer;
 import ui.Prompter;
@@ -37,8 +37,8 @@ public class FastestPitStops extends Query {
                          %s AS race
                          ON race.raceId = pit.raceId
                 ORDER BY pit.milliseconds;
-                                """.formatted(table(TableName.DRIVER), table(TableName.PIT_STOP),
-                table(TableName.RACE));
+                                """.formatted(table(Table.DRIVER), table(Table.PIT_STOP),
+                table(Table.RACE));
 
         // init connection
         try (Connection connection = DBConnection.GetConnection()) {
@@ -116,7 +116,7 @@ public class FastestPitStops extends Query {
                        %s AS p
                        ON d.driverId = p.driverId
                 WHERE  d.driverId = ?;
-                                                """.formatted(table(TableName.DRIVER), table(TableName.PIT_STOP));
+                                                """.formatted(table(Table.DRIVER), table(Table.PIT_STOP));
 
         // init connection
         Connection connection = DBConnection.GetConnection();

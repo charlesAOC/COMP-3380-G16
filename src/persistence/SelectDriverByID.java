@@ -6,7 +6,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 
 import logic.DBConnection;
-import logic.TableName;
+import logic.Table;
 import ui.Printer;
 
 /**
@@ -26,7 +26,7 @@ public class SelectDriverByID extends Query {
                 SELECT *
                 FROM   %s
                 WHERE  driverId = ?;
-                                                """.formatted(table(TableName.DRIVER));
+                                                """.formatted(table(Table.DRIVER));
 
         // init connection
         Connection connection = DBConnection.GetConnection();

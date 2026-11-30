@@ -6,7 +6,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 
 import logic.DBConnection;
-import logic.TableName;
+import logic.Table;
 import ui.Printer;
 
 /**
@@ -32,7 +32,7 @@ public class SelectConstructorByID extends Query {
                 SELECT *
                 FROM   %s
                 WHERE  constructorId = ?;
-                """.formatted(table(TableName.CONSTRUCTOR));
+                """.formatted(table(Table.CONSTRUCTOR));
 
         // init connection
         Connection connection = DBConnection.GetConnection();

@@ -6,7 +6,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 
 import logic.DBConnection;
-import logic.TableName;
+import logic.Table;
 import ui.Printer;
 
 public class DriverCurrentConstructor extends Query {
@@ -36,8 +36,8 @@ public class DriverCurrentConstructor extends Query {
                          ON r.raceId = ra.raceId
                 WHERE    d.driverId = ?
                 ORDER BY ra.year DESC;
-                                                """.formatted(table(TableName.DRIVER), table(TableName.RESULT),
-                table(TableName.CONSTRUCTOR), table(TableName.RACE));
+                                                """.formatted(table(Table.DRIVER), table(Table.RESULT),
+                table(Table.CONSTRUCTOR), table(Table.RACE));
 
         // init connection
         Connection connection = DBConnection.GetConnection();

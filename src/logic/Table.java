@@ -4,7 +4,7 @@ package logic;
  * TableName
  * Enum to hold table names. prevents hard coding
  */
-public enum TableName {
+public enum Table {
 
     // table names
     CONSTRUCTOR("constructor"),
@@ -25,7 +25,7 @@ public enum TableName {
     private String tableName;
 
     // enum constructor
-    TableName(String tableName) {
+    Table(String tableName) {
         this.tableName = tableName;
     }
 

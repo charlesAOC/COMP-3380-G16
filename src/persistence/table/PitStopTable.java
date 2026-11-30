@@ -13,7 +13,7 @@ import java.sql.Statement;
 
 import logic.AccountHelper;
 import logic.DBConnection;
-import logic.TableName;
+import logic.Table;
 import logic.util.Constants;
 import persistence.DropTable;
 import persistence.SelectAll;
@@ -27,7 +27,7 @@ import ui.util.TabData;
  */
 public class PitStopTable implements F1Table {
 
-    private final String tableName = TableName.PIT_STOP.getTableName();
+    private final String tableName = Table.PIT_STOP.getTableName();
 
     /**
      * (non-Javadoc)
@@ -37,8 +37,8 @@ public class PitStopTable implements F1Table {
     @Override
     public void createTable() throws SQLException {
         String username = AccountHelper.GetUsername(); // get the username for the session
-        String raceTable = TableName.RACE.getTableName();
-        String driverTable = TableName.DRIVER.getTableName();
+        String raceTable = Table.RACE.getTableName();
+        String driverTable = Table.DRIVER.getTableName();
 
         // create statement for pit stops table
         String str = """

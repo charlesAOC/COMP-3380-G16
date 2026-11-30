@@ -6,7 +6,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 
 import logic.DBConnection;
-import logic.TableName;
+import logic.Table;
 import logic.util.Strings;
 import ui.Printer;
 import ui.Prompter;
@@ -47,7 +47,7 @@ public class SearchDriver extends Query {
                 WHERE    forename LIKE ?
                          OR surname LIKE ?
                 ORDER BY forename;
-                                """.formatted(table(TableName.DRIVER));
+                                """.formatted(table(Table.DRIVER));
 
         Connection connection = DBConnection.GetConnection();
 

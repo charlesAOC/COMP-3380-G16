@@ -6,7 +6,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 
 import logic.DBConnection;
-import logic.TableName;
+import logic.Table;
 import ui.Printer;
 
 /**
@@ -40,7 +40,7 @@ public class DriverFastestSpeed extends Query {
                        %s AS r
                        ON d.driverId = r.driverId
                 WHERE  d.driverId = ?;
-                                """.formatted(table(TableName.DRIVER), table(TableName.RESULT));
+                                """.formatted(table(Table.DRIVER), table(Table.RESULT));
 
         // init connection
         Connection connection = DBConnection.GetConnection();

@@ -6,7 +6,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 
 import logic.DBConnection;
-import logic.TableName;
+import logic.Table;
 import ui.Printer;
 import ui.Prompter;
 import ui.util.TabData;
@@ -39,8 +39,8 @@ public class DriverConstructors extends Query {
                          %s AS c
                          ON r.constructorId = c.constructorId
                 WHERE    d.driverId = ?;
-                """.formatted(table(TableName.DRIVER),
-                table(TableName.RESULT), table(TableName.CONSTRUCTOR));
+                """.formatted(table(Table.DRIVER),
+                table(Table.RESULT), table(Table.CONSTRUCTOR));
 
         Connection connection = DBConnection.GetConnection();
 

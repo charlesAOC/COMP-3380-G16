@@ -13,7 +13,7 @@ import java.sql.Statement;
 
 import logic.AccountHelper;
 import logic.DBConnection;
-import logic.TableName;
+import logic.Table;
 import logic.util.Constants;
 import logic.util.Strings;
 import logic.util.TimeConverter;
@@ -29,7 +29,7 @@ import ui.util.TabData;
  */
 public class ResultTable implements F1Table {
 
-    private final String tableName = TableName.RESULT.getTableName();
+    private final String tableName = Table.RESULT.getTableName();
 
     /**
      * (non-Javadoc)
@@ -39,10 +39,10 @@ public class ResultTable implements F1Table {
     @Override
     public void createTable() throws SQLException {
         String username = AccountHelper.GetUsername(); // get the username for the session
-        String raceTable = TableName.RACE.getTableName();
-        String driverTable = TableName.DRIVER.getTableName();
-        String constructorTable = TableName.CONSTRUCTOR.getTableName();
-        String statusTable = TableName.STATUS.getTableName();
+        String raceTable = Table.RACE.getTableName();
+        String driverTable = Table.DRIVER.getTableName();
+        String constructorTable = Table.CONSTRUCTOR.getTableName();
+        String statusTable = Table.STATUS.getTableName();
 
         // create statement for result table
         String str = """

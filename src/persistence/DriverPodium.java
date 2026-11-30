@@ -6,7 +6,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 
 import logic.DBConnection;
-import logic.TableName;
+import logic.Table;
 import ui.Printer;
 import ui.Prompter;
 import ui.util.TabData;
@@ -42,8 +42,8 @@ public class DriverPodium extends Query {
                 WHERE  d.driverId = ?
                        AND re.position IN (1, 2, 3)
                 ORDER BY ra.year DESC;
-                                """.formatted(table(TableName.DRIVER),
-                table(TableName.RESULT), table(TableName.RACE), table(TableName.CIRCUIT));
+                                """.formatted(table(Table.DRIVER),
+                table(Table.RESULT), table(Table.RACE), table(Table.CIRCUIT));
 
         Connection connection = DBConnection.GetConnection();
 

@@ -13,7 +13,7 @@ import java.sql.Statement;
 
 import logic.AccountHelper;
 import logic.DBConnection;
-import logic.TableName;
+import logic.Table;
 import logic.util.Constants;
 import persistence.DropTable;
 import persistence.SelectAll;
@@ -26,7 +26,7 @@ import ui.util.TabData;
  */
 public class ConstructorTable implements F1Table {
 
-    private final String tableName = TableName.CONSTRUCTOR.getTableName();
+    private final String tableName = Table.CONSTRUCTOR.getTableName();
 
     @Override
     public void createTable() throws SQLException {

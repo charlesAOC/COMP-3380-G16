@@ -1,7 +1,7 @@
 package persistence;
 
 import logic.AccountHelper;
-import logic.TableName;
+import logic.Table;
 
 /**
  * Query
@@ -29,7 +29,7 @@ public abstract class Query {
      * @param tableName name of the table being queried
      * @return string respresenting the SQL server table name
      */
-    protected String table(TableName tableName) {
+    protected String table(Table tableName) {
         return AccountHelper.GetUsername() + "." + tableName.getTableName();
     }
 }
