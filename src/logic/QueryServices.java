@@ -22,6 +22,7 @@ public class QueryServices {
     // static store for user passed arguments
     protected static String USERARG;
     protected static String ID = null;
+    private static String[] REQ_INT = {};
 
     /**
      * Map to organise queries
@@ -54,7 +55,7 @@ public class QueryServices {
     public static boolean Execute(String cmd, String arg) {
 
         // return commandFound;
-        return Execute(cmd, arg, map, new String[0]);
+        return Execute(cmd, arg, map, REQ_INT);
     }
 
     /**

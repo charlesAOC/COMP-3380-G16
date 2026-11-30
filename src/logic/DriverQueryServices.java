@@ -25,7 +25,7 @@ public class DriverQueryServices extends QueryServices {
 
     // class prop to hold ID. makes driver querying easier
     // protected static String ID = null;
-    private static String[] REQIURED = { "bio", "fin", "flt", "con", "pod", };
+    private static String[] REQ_INT = { "bio", "fin", "flt", "con", "pod", };
 
     /**
      * Map to organise queries
@@ -55,7 +55,7 @@ public class DriverQueryServices extends QueryServices {
     public static boolean Execute(String cmd, String arg) {
 
         // execute cmd
-        return Execute(cmd, arg, MAP, REQIURED);
+        return Execute(cmd, arg, MAP, REQ_INT);
     }
 
     // print the help prompt

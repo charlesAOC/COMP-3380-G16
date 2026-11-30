@@ -14,7 +14,7 @@ import ui.Prompter;
 public class ConstructorQueryServices extends DriverQueryServices {
 
     // fields requiring integer args
-    private static String[] REQIURED = { "bio" };
+    private static String[] REQ_INT = { "bio" };
 
     /**
      * Map to organise queries
@@ -39,7 +39,7 @@ public class ConstructorQueryServices extends DriverQueryServices {
      */
     public static boolean Execute(String cmd, String arg) {
 
-        return Execute(cmd, arg, MAP, REQIURED);
+        return Execute(cmd, arg, MAP, REQ_INT);
     }
 
     // print the help prompt
