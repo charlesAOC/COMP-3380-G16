@@ -1,8 +1,5 @@
 package persistence;
 
-import logic.AccountHelper;
-import logic.Table;
-
 /**
  * Query
  * abstract class to serve as the parent class for all querries
