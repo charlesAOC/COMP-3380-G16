@@ -3,6 +3,7 @@ package logic;
 import java.util.Map;
 
 import persistence.ConstructorDrivers;
+import persistence.ConstructorRacingYears;
 import persistence.SearchConstructor;
 import persistence.SelectConstructorByID;
 import ui.util.Printer;
@@ -73,6 +74,9 @@ public class ConstructorQueryServices extends DriverQueryServices {
 
         // display constructor id
         new SelectConstructorByID().executeQuery(id);
+
+        // get the year a constructor started and ended racing
+        new ConstructorRacingYears().executeQuery(id);
 
         // print footer
         Printer.PirntBioFooter();
