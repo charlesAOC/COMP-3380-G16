@@ -138,7 +138,7 @@ public class DriverTable implements F1Table {
      */
     @Override
     public void dropTable() throws SQLException {
-        DropTable.DropATable(tableName);
+        DropTable.DropATable(Table.DRIVER.toString());
     }
 
     // getter
@@ -155,7 +155,7 @@ public class DriverTable implements F1Table {
     public void selectAll() throws SQLException {
 
         // perform selct * from table_name query
-        ResultSet res = SelectAll.SelectAllFromTable(tableName);
+        ResultSet res = SelectAll.SelectAllFromTable(Table.DRIVER.toString());
 
         // output configuration
         TabData[] colData = {

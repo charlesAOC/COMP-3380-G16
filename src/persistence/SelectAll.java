@@ -5,7 +5,6 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
-import logic.AccountHelper;
 import logic.DBConnection;
 
 /**
@@ -23,10 +22,9 @@ public class SelectAll {
      * @throws SQLException
      */
     public static ResultSet SelectAllFromTable(String tableName) throws SQLException {
-        String userName = AccountHelper.GetUsername();
 
         // select statement
-        String str = "SELECT * FROM %s.%s;".formatted(userName, tableName);
+        String str = "SELECT * FROM %s;".formatted(tableName);
 
         // get connection and create statement
         Connection connection = DBConnection.GetConnection();

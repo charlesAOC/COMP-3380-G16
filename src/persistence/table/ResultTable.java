@@ -179,7 +179,7 @@ public class ResultTable implements F1Table {
      */
     @Override
     public void dropTable() throws SQLException {
-        DropTable.DropATable(tableName);
+        DropTable.DropATable(Table.RESULT.toString());
     }
 
     // getter
@@ -196,7 +196,7 @@ public class ResultTable implements F1Table {
     public void selectAll() throws SQLException {
 
         // perform selct * from table_name query
-        ResultSet res = SelectAll.SelectAllFromTable(tableName);
+        ResultSet res = SelectAll.SelectAllFromTable(Table.RESULT.toString());
 
         // output configuration
         TabData[] colData = {

@@ -153,7 +153,7 @@ public class QualifyingTable implements F1Table {
      */
     @Override
     public void dropTable() throws SQLException {
-        DropTable.DropATable(tableName);
+        DropTable.DropATable(Table.QUALIFYING.toString());
     }
 
     // getter
@@ -170,7 +170,7 @@ public class QualifyingTable implements F1Table {
     public void selectAll() throws SQLException {
 
         // perform selct * from table_name query
-        ResultSet res = SelectAll.SelectAllFromTable(tableName);
+        ResultSet res = SelectAll.SelectAllFromTable(Table.QUALIFYING.toString());
 
         // output configuration
         TabData[] colData = {

@@ -131,7 +131,7 @@ public class ConstructorResultTable implements F1Table {
      */
     @Override
     public void dropTable() throws SQLException {
-        DropTable.DropATable(tableName);
+        DropTable.DropATable(Table.CONSTRUCTOR_RESULT.toString());
     }
 
     // getter
@@ -148,7 +148,7 @@ public class ConstructorResultTable implements F1Table {
     public void selectAll() throws SQLException {
 
         // perform selct * from table_name query
-        ResultSet res = SelectAll.SelectAllFromTable(tableName);
+        ResultSet res = SelectAll.SelectAllFromTable(Table.CONSTRUCTOR_RESULT.toString());
 
         // output configuration
         TabData[] colData = {

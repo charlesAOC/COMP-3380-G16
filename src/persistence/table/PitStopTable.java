@@ -138,7 +138,7 @@ public class PitStopTable implements F1Table {
      */
     @Override
     public void dropTable() throws SQLException {
-        DropTable.DropATable(tableName);
+        DropTable.DropATable(Table.PIT_STOP.toString());
     }
 
     // getter
@@ -155,7 +155,7 @@ public class PitStopTable implements F1Table {
     public void selectAll() throws SQLException {
 
         // perform selct * from table_name query
-        ResultSet res = SelectAll.SelectAllFromTable(tableName);
+        ResultSet res = SelectAll.SelectAllFromTable(Table.PIT_STOP.toString());
 
         // output configuration
         TabData[] colData = {

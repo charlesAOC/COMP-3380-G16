@@ -143,7 +143,7 @@ public class CircuitTable implements F1Table {
      */
     @Override
     public void dropTable() throws SQLException {
-        DropTable.DropATable(tableName);
+        DropTable.DropATable(Table.CIRCUIT.toString());
     }
 
     // getter
@@ -159,7 +159,7 @@ public class CircuitTable implements F1Table {
     @Override
     public void selectAll() throws SQLException {
         // perform selct * from table_name query
-        ResultSet res = SelectAll.SelectAllFromTable(tableName);
+        ResultSet res = SelectAll.SelectAllFromTable(Table.CIRCUIT.toString());
 
         // output configuration
         TabData[] colData = {
