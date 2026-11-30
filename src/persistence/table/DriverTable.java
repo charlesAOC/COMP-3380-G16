@@ -27,7 +27,7 @@ import ui.util.TabData;
  */
 public class DriverTable implements F1Table {
 
-    private final String tableName = Table.DRIVER.getTableName();
+    private final String tableName = Table.DRIVER.getName();
 
     /**
      * (non-Javadoc)

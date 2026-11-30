@@ -156,7 +156,7 @@ public class TableServices {
     public static void SelectAllFrom(Table table) throws SQLException {
         boolean found = false;
         int count = 0;
-        String tableName = table.getTableName();
+        String tableName = table.getName();
 
         // loop through the tables
         while (!found && count < tables.length) {

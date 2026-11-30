@@ -29,7 +29,7 @@ import ui.util.TabData;
  */
 public class ResultTable implements F1Table {
 
-    private final String tableName = Table.RESULT.getTableName();
+    private final String tableName = Table.RESULT.getName();
 
     /**
      * (non-Javadoc)
@@ -39,10 +39,10 @@ public class ResultTable implements F1Table {
     @Override
     public void createTable() throws SQLException {
         String username = AccountHelper.GetUsername(); // get the username for the session
-        String raceTable = Table.RACE.getTableName();
-        String driverTable = Table.DRIVER.getTableName();
-        String constructorTable = Table.CONSTRUCTOR.getTableName();
-        String statusTable = Table.STATUS.getTableName();
+        String raceTable = Table.RACE.getName();
+        String driverTable = Table.DRIVER.getName();
+        String constructorTable = Table.CONSTRUCTOR.getName();
+        String statusTable = Table.STATUS.getName();
 
         // create statement for result table
         String str = """

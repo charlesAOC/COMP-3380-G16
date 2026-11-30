@@ -26,7 +26,7 @@ import ui.util.TabData;
  */
 public class CircuitTable implements F1Table {
 
-    private final String tableName = Table.CIRCUIT.getTableName();
+    private final String tableName = Table.CIRCUIT.getName();
 
     /**
      * (non-Javadoc)

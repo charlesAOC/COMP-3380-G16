@@ -27,7 +27,7 @@ import ui.util.TabData;
  */
 public class ConstructorResultTable implements F1Table {
 
-    private final String tableName = Table.CONSTRUCTOR_RESULT.getTableName();
+    private final String tableName = Table.CONSTRUCTOR_RESULT.getName();
 
     /**
      * (non-Javadoc)
@@ -37,8 +37,8 @@ public class ConstructorResultTable implements F1Table {
     @Override
     public void createTable() throws SQLException {
         String username = AccountHelper.GetUsername(); // get the username for the session
-        String raceTable = Table.RACE.getTableName();
-        String constructorTable = Table.CONSTRUCTOR.getTableName();
+        String raceTable = Table.RACE.getName();
+        String constructorTable = Table.CONSTRUCTOR.getName();
 
         // create statement for constructor result table
         String str = """

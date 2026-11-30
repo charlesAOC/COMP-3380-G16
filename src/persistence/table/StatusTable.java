@@ -26,7 +26,7 @@ import ui.util.TabData;
  */
 public class StatusTable implements F1Table {
 
-    private final String tableName = Table.STATUS.getTableName();
+    private final String tableName = Table.STATUS.getName();
 
     /**
      * (non-Javadoc)

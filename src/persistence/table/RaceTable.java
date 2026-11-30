@@ -30,7 +30,7 @@ import ui.util.TabData;
  */
 public class RaceTable implements F1Table {
 
-    private final String tableName = Table.RACE.getTableName();
+    private final String tableName = Table.RACE.getName();
 
     /**
      * (non-Javadoc)
@@ -40,7 +40,7 @@ public class RaceTable implements F1Table {
     @Override
     public void createTable() throws SQLException {
         String username = AccountHelper.GetUsername(); // get the username for the session
-        String circuitTable = Table.CIRCUIT.getTableName();
+        String circuitTable = Table.CIRCUIT.getName();
 
         // create statement for race table
         String str = """

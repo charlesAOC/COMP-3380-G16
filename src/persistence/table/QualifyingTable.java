@@ -29,7 +29,7 @@ import ui.util.TabData;
  */
 public class QualifyingTable implements F1Table {
 
-    private final String tableName = Table.QUALIFYING.getTableName();
+    private final String tableName = Table.QUALIFYING.getName();
 
     /**
      * (non-Javadoc)
@@ -39,9 +39,9 @@ public class QualifyingTable implements F1Table {
     @Override
     public void createTable() throws SQLException {
         String username = AccountHelper.GetUsername(); // get the username for the session
-        String raceTable = Table.RACE.getTableName();
-        String driverTable = Table.DRIVER.getTableName();
-        String constructorTable = Table.CONSTRUCTOR.getTableName();
+        String raceTable = Table.RACE.getName();
+        String driverTable = Table.DRIVER.getName();
+        String constructorTable = Table.CONSTRUCTOR.getName();
 
         // create statement for qualifying table
         String str = """

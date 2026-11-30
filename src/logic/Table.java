@@ -22,15 +22,15 @@ public enum Table {
     RESULT("result");
 
     // instance method for string
-    private String tableName;
+    private String name;
 
     // enum constructor
-    Table(String tableName) {
-        this.tableName = tableName;
+    Table(String name) {
+        this.name = name;
     }
 
     // getter
-    public String getTableName() {
-        return this.tableName;
+    public String getName() {
+        return this.name;
     }
 }

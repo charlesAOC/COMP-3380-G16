@@ -27,7 +27,7 @@ import ui.util.TabData;
  */
 public class LapTimeTable implements F1Table {
 
-    private final String tableName = Table.LAP_TIME.getTableName();
+    private final String tableName = Table.LAP_TIME.getName();
 
     /**
      * (non-Javadoc)
@@ -37,8 +37,8 @@ public class LapTimeTable implements F1Table {
     @Override
     public void createTable() throws SQLException {
         String username = AccountHelper.GetUsername(); // get the username for the session
-        String raceTable = Table.RACE.getTableName();
-        String driverTable = Table.DRIVER.getTableName();
+        String raceTable = Table.RACE.getName();
+        String driverTable = Table.DRIVER.getName();
 
         // create statement for lap times table
         String str = """

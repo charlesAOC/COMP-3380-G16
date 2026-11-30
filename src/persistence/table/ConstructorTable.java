@@ -26,7 +26,7 @@ import ui.util.TabData;
  */
 public class ConstructorTable implements F1Table {
 
-    private final String tableName = Table.CONSTRUCTOR.getTableName();
+    private final String tableName = Table.CONSTRUCTOR.getName();
 
     @Override
     public void createTable() throws SQLException {
