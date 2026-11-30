@@ -18,7 +18,7 @@ import logic.util.Strings;
 import logic.util.TimeConverter;
 import persistence.DropTable;
 import persistence.SelectAll;
-import ui.Printer;
+import ui.util.Printer;
 import ui.util.TabData;
 
 /**

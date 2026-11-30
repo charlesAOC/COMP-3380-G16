@@ -10,9 +10,9 @@ import persistence.DangerAndAttribution;
 import persistence.DriverFastestSpeed;
 import persistence.FastestPitStops;
 import persistence.SearchDriver;
-import ui.Prompter;
-import ui.UIMode;
 import ui.UserInterface;
+import ui.util.Prompter;
+import ui.util.UIMode;
 
 /**
  * QueryServices.

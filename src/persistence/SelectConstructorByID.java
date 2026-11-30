@@ -7,7 +7,7 @@ import java.sql.SQLException;
 
 import logic.DBConnection;
 import logic.Table;
-import ui.Printer;
+import ui.util.Printer;
 
 /**
  * SelectConstructorByID

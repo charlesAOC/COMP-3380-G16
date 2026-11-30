@@ -8,9 +8,9 @@ import java.sql.Statement;
 
 import logic.DBConnection;
 import logic.Table;
-import ui.Pagination;
-import ui.Printer;
-import ui.Prompter;
+import ui.util.Pagination;
+import ui.util.Printer;
+import ui.util.Prompter;
 import ui.util.TabData;
 
 /**

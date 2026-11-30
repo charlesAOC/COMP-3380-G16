@@ -1,8 +1,8 @@
-package ui;
+package ui.util;
 
 import java.util.Arrays;
 
-import ui.util.TabData;
+import ui.UserInterface;
 
 /**
  * Printer

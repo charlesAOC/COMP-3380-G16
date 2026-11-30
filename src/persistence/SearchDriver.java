@@ -7,8 +7,8 @@ import java.sql.SQLException;
 
 import logic.DBConnection;
 import logic.Table;
-import ui.Printer;
-import ui.Prompter;
+import ui.util.Printer;
+import ui.util.Prompter;
 import ui.util.TabData;
 
 /**

@@ -1,6 +1,7 @@
-package ui;
+package ui.util;
 
 import logic.util.Strings;
+import ui.UserInterface;
 
 /**
  * Prompter
