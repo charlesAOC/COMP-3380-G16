@@ -141,7 +141,7 @@ public class QueryServices {
     // print table names
     private static void PrintTables() {
         for (Table table : Table.values()) {
-            System.out.println(table);
+            System.out.println(table.getName());
         }
     }
 
