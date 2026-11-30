@@ -14,7 +14,8 @@ import ui.Prompter;
 public class ConstructorQueryServices extends DriverQueryServices {
 
     // fields requiring integer args
-    private static String[] REQIURED = { "bio" };
+    private static String[] REQ_INT = { "bio" };
+    private static String[] REQ_STR = { "search" };
 
     /**
      * Map to organise queries
@@ -39,7 +40,7 @@ public class ConstructorQueryServices extends DriverQueryServices {
      */
     public static boolean Execute(String cmd, String arg) {
 
-        return Execute(cmd, arg, MAP, REQIURED);
+        return Execute(cmd, arg, MAP, REQ_INT, REQ_STR);
     }
 
     // print the help prompt
@@ -52,7 +53,7 @@ public class ConstructorQueryServices extends DriverQueryServices {
         System.out
                 .println("search <name>                 - search for drivers with <name> in their name/constructorRef");
         System.out.println("set <constructorId>           - Set/unset <constructorId> in memory");
-        System.out.println("bio <driverId>                - Display bio for driver with driverId <driverId>");
+        System.out.println("bio <constructorId>           - Display bio for <constructorId>");
         System.out.println();
     }
 

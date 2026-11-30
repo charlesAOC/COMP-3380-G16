@@ -7,7 +7,6 @@ import java.sql.SQLException;
 
 import logic.DBConnection;
 import logic.Table;
-import logic.util.Strings;
 import ui.Printer;
 import ui.Prompter;
 import ui.util.TabData;
@@ -32,12 +31,6 @@ public class SearchDriver extends Query {
 
         // extract the search term
         String searchTerm = args[0].trim();
-
-        // if no search term is passed, display the drivers column
-        if (!Strings.IsValidCell(searchTerm)) {
-            System.out.println("Invalid search parameter. Please enter a valid string.");
-            return;
-        }
 
         String str = """
                 SELECT   driverId,
