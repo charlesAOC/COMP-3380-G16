@@ -7,6 +7,7 @@ import java.util.Map;
 import logic.util.Strings;
 import persistence.AvgLapByCircuit;
 import persistence.DangerAndAttribution;
+import persistence.DriverFastestSpeed;
 import persistence.FastestPitStops;
 import persistence.SearchDriver;
 import ui.Prompter;
@@ -22,6 +23,8 @@ public class QueryServices {
     // static store for user passed arguments
     protected static String USERARG;
     protected static String ID = null;
+
+    // commands requiring integer/string arguments
     private static String[] REQ_INT = {};
     private static String[] REQ_STR = { "select", "3" };
 
@@ -37,6 +40,7 @@ public class QueryServices {
             Map.entry("1", () -> new AvgLapByCircuit().executeQuery()),
             Map.entry("2", () -> new FastestPitStops().executeQuery()),
             Map.entry("3", () -> new SearchDriver().executeQuery(USERARG)),
+            Map.entry("4", () -> new DriverFastestSpeed().executeQuery()),
             Map.entry("driver", () -> EnterDriverMode()),
             Map.entry("con", () -> EnterConstructorMode()),
             Map.entry("create", () -> CreateTables()),
@@ -141,6 +145,7 @@ public class QueryServices {
         System.out.println("1              - Average Lap Time by Circuit Query");
         System.out.println("2              - Fastest Pit Stops");
         System.out.println("3 <name>       - search driver with name matching <name>");
+        System.out.println("4              - max speeds ever recorded in DESC order");
     }
 
     // create tables

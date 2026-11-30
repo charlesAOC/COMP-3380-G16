@@ -23,8 +23,7 @@ import ui.UserInterface;
  */
 public class DriverQueryServices extends QueryServices {
 
-    // class prop to hold ID. makes driver querying easier
-    // protected static String ID = null;
+    // commands requiring integer/string arguments
     private static String[] REQ_INT = { "bio", "fin", "flt", "con", "pod", };
     private static String[] REQ_STR = { "search" };
 
