@@ -12,7 +12,6 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
-import logic.AccountHelper;
 import logic.DBConnection;
 import logic.Table;
 import logic.util.Constants;
@@ -36,22 +35,21 @@ public class DriverTable implements F1Table {
      */
     @Override
     public void createTable() throws SQLException {
-        String username = AccountHelper.GetUsername(); // get the username for the session
 
         // create statement for driver table
         String str = """
-                IF OBJECT_ID(N'%1$s.%2$s', N'U') IS NULL
+                IF OBJECT_ID(N'%s', N'U') IS NULL
                 BEGIN
-                    CREATE TABLE %1$s.%2$s (
+                    CREATE TABLE %<s (
                         driverId    INT          PRIMARY KEY NOT NULL,
-                        driverRef   VARCHAR (%3$d) NOT NULL UNIQUE,
-                        forename    VARCHAR (%3$d) NOT NULL,
-                        surname     VARCHAR (%3$d) NOT NULL,
+                        driverRef   VARCHAR (%d) NOT NULL UNIQUE,
+                        forename    VARCHAR (%<d) NOT NULL,
+                        surname     VARCHAR (%<d) NOT NULL,
                         dob         DATE         NOT NULL,
-                        nationality VARCHAR (%3$d) NOT NULL
+                        nationality VARCHAR (%<d) NOT NULL
                     );
                 END
-                """.formatted(username, tableName, Constants.MAX_COLUMN_LENGTH);
+                """.formatted(Table.DRIVER, Constants.MAX_COLUMN_LENGTH);
 
         // create the statement then execute it
         Statement stmt = DBConnection.GetConnection().createStatement();
@@ -68,7 +66,7 @@ public class DriverTable implements F1Table {
 
         // insert query
         String str = """
-                INSERT  INTO %s.%s (
+                INSERT  INTO %s (
                     driverId,
                     driverRef,
                     forename,
@@ -77,7 +75,7 @@ public class DriverTable implements F1Table {
                     nationality
                 )
                 VALUES (?, ?, ?, ?, ?, ?);
-                        """.formatted(AccountHelper.GetUsername(), tableName);
+                        """.formatted(Table.DRIVER);
         ;
 
         // prepared statement to be executed

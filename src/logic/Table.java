@@ -33,4 +33,9 @@ public enum Table {
     public String getName() {
         return this.name;
     }
+
+    @Override
+    public String toString() {
+        return AccountHelper.GetUsername() + "." + name;
+    }
 }

@@ -11,7 +11,6 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
-import logic.AccountHelper;
 import logic.DBConnection;
 import logic.Table;
 import logic.util.Constants;
@@ -38,20 +37,16 @@ public class QualifyingTable implements F1Table {
      */
     @Override
     public void createTable() throws SQLException {
-        String username = AccountHelper.GetUsername(); // get the username for the session
-        String raceTable = Table.RACE.getName();
-        String driverTable = Table.DRIVER.getName();
-        String constructorTable = Table.CONSTRUCTOR.getName();
 
         // create statement for qualifying table
         String str = """
-                IF OBJECT_ID(N'%1$s.%2$s', N'U') IS NULL
+                IF OBJECT_ID(N'%s', N'U') IS NULL
                 BEGIN
-                    CREATE TABLE %1$s.%2$s (
+                    CREATE TABLE %<s (
                         qualifyId     INT  PRIMARY KEY NOT NULL,
-                        raceId        INT  FOREIGN KEY REFERENCES %1$s.%3$s (raceId) NOT NULL,
-                        driverId      INT  FOREIGN KEY REFERENCES %1$s.%4$s (driverId) NOT NULL,
-                        constructorId INT  FOREIGN KEY REFERENCES %1$s.%5$s (constructorId) NOT NULL,
+                        raceId        INT  FOREIGN KEY REFERENCES %s (raceId) NOT NULL,
+                        driverId      INT  FOREIGN KEY REFERENCES %s (driverId) NOT NULL,
+                        constructorId INT  FOREIGN KEY REFERENCES %s (constructorId) NOT NULL,
                         number        INT  NOT NULL,
                         position      INT  NOT NULL,
                         q1            INT,
@@ -59,7 +54,7 @@ public class QualifyingTable implements F1Table {
                         q3            INT
                     );
                 END
-                """.formatted(username, tableName, raceTable, driverTable, constructorTable);
+                """.formatted(Table.QUALIFYING, Table.RACE, Table.DRIVER, Table.CONSTRUCTOR);
 
         // create the statement then execute it
         Statement stmt = DBConnection.GetConnection().createStatement();
@@ -76,7 +71,7 @@ public class QualifyingTable implements F1Table {
 
         // insert query
         String str = """
-                INSERT  INTO %s.%s (
+                INSERT  INTO %s (
                     qualifyId,
                     raceId,
                     driverId,
@@ -88,7 +83,7 @@ public class QualifyingTable implements F1Table {
                     q3
                 )
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?);
-                        """.formatted(AccountHelper.GetUsername(), tableName);
+                        """.formatted(Table.QUALIFYING);
         ;
 
         // prepared statement to be executed

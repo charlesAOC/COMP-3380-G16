@@ -11,7 +11,6 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
-import logic.AccountHelper;
 import logic.DBConnection;
 import logic.Table;
 import logic.util.Constants;
@@ -36,22 +35,19 @@ public class ConstructorResultTable implements F1Table {
      */
     @Override
     public void createTable() throws SQLException {
-        String username = AccountHelper.GetUsername(); // get the username for the session
-        String raceTable = Table.RACE.getName();
-        String constructorTable = Table.CONSTRUCTOR.getName();
 
         // create statement for constructor result table
         String str = """
-                IF OBJECT_ID(N'%1$s.%2$s', N'U') IS NULL
+                IF OBJECT_ID(N'%s', N'U') IS NULL
                 BEGIN
-                    CREATE TABLE %1$s.%2$s (
+                    CREATE TABLE %<s (
                         constructorResultsId INT PRIMARY KEY NOT NULL,
-                        raceId               INT FOREIGN KEY REFERENCES %1$s.%3$s (raceId) NOT NULL,
-                        constructorId        INT FOREIGN KEY REFERENCES %1$s.%4$s (constructorId) NOT NULL,
+                        raceId               INT FOREIGN KEY REFERENCES %s (raceId) NOT NULL,
+                        constructorId        INT FOREIGN KEY REFERENCES %s (constructorId) NOT NULL,
                         points               DECIMAL NOT NULL
                     );
                 END
-                """.formatted(username, tableName, raceTable, constructorTable);
+                """.formatted(Table.CONSTRUCTOR_RESULT, Table.RACE, Table.CONSTRUCTOR);
 
         // create the statement then execute it
         Statement stmt = DBConnection.GetConnection().createStatement();
@@ -67,14 +63,14 @@ public class ConstructorResultTable implements F1Table {
     public void insertData() throws SQLException {
         // insert query
         String str = """
-                INSERT  INTO %s.%s (
+                INSERT  INTO %s (
                     constructorResultsId,
                     raceId,
                     constructorId,
                     points
                 )
                 VALUES (?, ?, ?, ?);
-                        """.formatted(AccountHelper.GetUsername(), tableName);
+                        """.formatted(Table.CONSTRUCTOR_RESULT);
         ;
 
         // prepared statement to be executed

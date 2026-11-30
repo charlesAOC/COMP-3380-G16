@@ -11,7 +11,6 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
-import logic.AccountHelper;
 import logic.DBConnection;
 import logic.Table;
 import logic.util.Constants;
@@ -36,17 +35,14 @@ public class PitStopTable implements F1Table {
      */
     @Override
     public void createTable() throws SQLException {
-        String username = AccountHelper.GetUsername(); // get the username for the session
-        String raceTable = Table.RACE.getName();
-        String driverTable = Table.DRIVER.getName();
 
         // create statement for pit stops table
         String str = """
-                IF OBJECT_ID(N'%1$s.%2$s', N'U') IS NULL
+                IF OBJECT_ID(N'%s', N'U') IS NULL
                 BEGIN
-                    CREATE TABLE %1$s.%2$s (
-                        raceId       INT FOREIGN KEY REFERENCES %1$s.%3$s (raceId) NOT NULL,
-                        driverId     INT FOREIGN KEY REFERENCES %1$s.%4$s (driverId) NOT NULL,
+                    CREATE TABLE %<s (
+                        raceId       INT FOREIGN KEY REFERENCES %s (raceId) NOT NULL,
+                        driverId     INT FOREIGN KEY REFERENCES %s (driverId) NOT NULL,
                         stop         INT NOT NULL,
                         lap          INT NOT NULL,
                         milliseconds INT NOT NULL,
@@ -54,7 +50,7 @@ public class PitStopTable implements F1Table {
                     );
                 END
 
-                """.formatted(username, tableName, raceTable, driverTable);
+                """.formatted(Table.PIT_STOP, Table.RACE, Table.DRIVER);
 
         // create the statement then execute it
         Statement stmt = DBConnection.GetConnection().createStatement();
@@ -71,7 +67,7 @@ public class PitStopTable implements F1Table {
 
         // insert query
         String str = """
-                INSERT  INTO %s.%s (
+                INSERT  INTO %s (
                     raceId,
                     driverId,
                     stop,
@@ -79,7 +75,7 @@ public class PitStopTable implements F1Table {
                     milliseconds
                 )
                 VALUES (?, ?, ?, ?, ?);
-                        """.formatted(AccountHelper.GetUsername(), tableName);
+                        """.formatted(Table.PIT_STOP);
         ;
 
         // prepared statement to be executed

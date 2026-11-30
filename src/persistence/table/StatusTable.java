@@ -11,7 +11,6 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
-import logic.AccountHelper;
 import logic.DBConnection;
 import logic.Table;
 import logic.util.Constants;
@@ -35,18 +34,17 @@ public class StatusTable implements F1Table {
      */
     @Override
     public void createTable() throws SQLException {
-        String username = AccountHelper.GetUsername();
 
         // create statement
         String str = """
-                        IF OBJECT_ID(N'%1$s.%2$s', N'U') IS NULL
+                        IF OBJECT_ID(N'%s', N'U') IS NULL
                         BEGIN
-                            CREATE TABLE %1$s.%2$s (
+                            CREATE TABLE %<s (
                                 statusId INT          PRIMARY KEY NOT NULL,
-                                status   VARCHAR (%3$d) NOT NULL UNIQUE
+                                status   VARCHAR (%d) NOT NULL UNIQUE
                             );
                         END
-                """.formatted(username, tableName, Constants.MAX_COLUMN_LENGTH);
+                """.formatted(Table.STATUS, Constants.MAX_COLUMN_LENGTH);
         ;
 
         // get db connection
@@ -70,12 +68,12 @@ public class StatusTable implements F1Table {
 
         // insert query
         String str = """
-                INSERT  INTO %s.%s (
+                INSERT  INTO %s (
                     statusId,
                     status
                 )
                 VALUES (?, ?);
-                        """.formatted(AccountHelper.GetUsername(), tableName);
+                        """.formatted(Table.STATUS);
         ;
 
         // prepared statement to be executed

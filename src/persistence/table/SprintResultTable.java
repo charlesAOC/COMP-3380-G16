@@ -11,7 +11,6 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
-import logic.AccountHelper;
 import logic.DBConnection;
 import logic.Table;
 import logic.util.Constants;
@@ -37,21 +36,16 @@ public class SprintResultTable implements F1Table {
      */
     @Override
     public void createTable() throws SQLException {
-        String username = AccountHelper.GetUsername(); // get the username for the session
-        String raceTable = Table.RACE.getName();
-        String driverTable = Table.DRIVER.getName();
-        String constructorTable = Table.CONSTRUCTOR.getName();
-        String statusTable = Table.STATUS.getName();
 
         // create statement for sprint results table
         String str = """
-                IF OBJECT_ID(N'%1$s.%2$s', N'U') IS NULL
+                IF OBJECT_ID(N'%s', N'U') IS NULL
                 BEGIN
-                    CREATE TABLE %1$s.%2$s (
+                    CREATE TABLE %<s (
                         resultId       INT  PRIMARY KEY NOT NULL,
-                        raceId         INT  FOREIGN KEY REFERENCES %1$s.%3$s (raceId) NOT NULL,
-                        driverId       INT  FOREIGN KEY REFERENCES %1$s.%4$s (driverId) NOT NULL,
-                        constructorId  INT  FOREIGN KEY REFERENCES %1$s.%5$s (constructorId) NOT NULL,
+                        raceId         INT  FOREIGN KEY REFERENCES %s (raceId) NOT NULL,
+                        driverId       INT  FOREIGN KEY REFERENCES %s (driverId) NOT NULL,
+                        constructorId  INT  FOREIGN KEY REFERENCES %s (constructorId) NOT NULL,
                         number         INT  NOT NULL,
                         grid           INT  NOT NULL,
                         position       INT ,
@@ -61,10 +55,10 @@ public class SprintResultTable implements F1Table {
                         milliseconds   INT ,
                         fastestLap     INT ,
                         fastestLapTime INT,
-                        statusId       INT  FOREIGN KEY REFERENCES %1$s.%6$s (statusId) NOT NULL
+                        statusId       INT  FOREIGN KEY REFERENCES %s (statusId) NOT NULL
                     );
                 END
-                """.formatted(username, tableName, raceTable, driverTable, constructorTable, statusTable);
+                """.formatted(Table.SPRINT_RESULT, Table.RACE, Table.DRIVER, Table.CONSTRUCTOR, Table.STATUS);
 
         // create the statement then execute it
         Statement stmt = DBConnection.GetConnection().createStatement();
@@ -81,7 +75,7 @@ public class SprintResultTable implements F1Table {
 
         // insert query
         String str = """
-                INSERT  INTO %s.%s (
+                INSERT  INTO %s (
                     resultId,
                     raceId,
                     driverId,
@@ -98,7 +92,7 @@ public class SprintResultTable implements F1Table {
                     statusId
                 )
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
-                        """.formatted(AccountHelper.GetUsername(), tableName);
+                        """.formatted(Table.SPRINT_RESULT);
         ;
 
         // prepared statement to be executed
