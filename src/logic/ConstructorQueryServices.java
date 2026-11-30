@@ -2,6 +2,7 @@ package logic;
 
 import java.util.Map;
 
+import persistence.ConstructorDrivers;
 import persistence.SearchConstructor;
 import persistence.SelectConstructorByID;
 import ui.util.Printer;
@@ -14,7 +15,7 @@ import ui.util.Prompter;
 public class ConstructorQueryServices extends DriverQueryServices {
 
     // commands requiring integer/string arguments
-    private static String[] REQ_INT = { "bio" };
+    private static String[] REQ_INT = { "bio", "drivers" };
     private static String[] REQ_STR = { "search" };
 
     /**
@@ -26,6 +27,7 @@ public class ConstructorQueryServices extends DriverQueryServices {
             Map.entry("h", () -> printHelp()),
             Map.entry("set", () -> SetID(USERARG)),
             Map.entry("search", () -> new SearchConstructor().executeQuery(USERARG)),
+            Map.entry("drivers", () -> new ConstructorDrivers().executeQuery(IsSet() ? ID : USERARG)),
             Map.entry("bio", () -> DisplayConstructorBio(IsSet() ? ID : USERARG)),
             Map.entry("clear", () -> Prompter.ClearConsole()),
             Map.entry("back", () -> LeaveMode()));
@@ -54,6 +56,7 @@ public class ConstructorQueryServices extends DriverQueryServices {
                 .println("search <name>                 - search for drivers with <name> in their name/constructorRef");
         System.out.println("set <constructorId>           - Set/unset <constructorId> in memory");
         System.out.println("bio <constructorId>           - Display bio for <constructorId>");
+        System.out.println("drivers <constructorId>       - Display all drivers that have raced for <constructorId>");
         System.out.println();
     }
 

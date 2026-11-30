@@ -90,7 +90,7 @@ public class QueryServices {
                 }
 
                 // if args are required, further validation
-                if ((mustBeString || mustBeNumeric) && !Strings.IsValidCell(arg)) {
+                if ((mustBeString || mustBeNumeric) && !IsSet() && !Strings.IsValidCell(arg)) {
                     Prompter.PromptInvalidArgs();
                     return true;// exit here
                 }
