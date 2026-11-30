@@ -40,7 +40,7 @@ public class DriverFastestSpeed extends Query {
                        %s AS r
                        ON d.driverId = r.driverId
                 WHERE  d.driverId = ?;
-                                """.formatted(table(Table.DRIVER), table(Table.RESULT));
+                """.formatted(Table.DRIVER, Table.RESULT);
 
         // init connection
         Connection connection = DBConnection.GetConnection();

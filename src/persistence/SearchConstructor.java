@@ -33,7 +33,7 @@ public class SearchConstructor extends Query {
                 WHERE    name LIKE ?
                          OR constructorRef LIKE ?
                 ORDER BY name;
-                """.formatted(table(Table.CONSTRUCTOR));
+                """.formatted(Table.CONSTRUCTOR);
 
         Connection connection = DBConnection.GetConnection();
 

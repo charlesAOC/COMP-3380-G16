@@ -32,7 +32,7 @@ public class SelectConstructorByID extends Query {
                 SELECT *
                 FROM   %s
                 WHERE  constructorId = ?;
-                """.formatted(table(Table.CONSTRUCTOR));
+                """.formatted(Table.CONSTRUCTOR);
 
         // init connection
         Connection connection = DBConnection.GetConnection();

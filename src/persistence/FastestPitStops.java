@@ -37,8 +37,7 @@ public class FastestPitStops extends Query {
                          %s AS race
                          ON race.raceId = pit.raceId
                 ORDER BY pit.milliseconds;
-                                """.formatted(table(Table.DRIVER), table(Table.PIT_STOP),
-                table(Table.RACE));
+                """.formatted(Table.DRIVER, Table.PIT_STOP, Table.RACE);
 
         Connection connection = DBConnection.GetConnection();
         try (Statement statement = connection.createStatement()) {
@@ -114,7 +113,7 @@ public class FastestPitStops extends Query {
                        %s AS p
                        ON d.driverId = p.driverId
                 WHERE  d.driverId = ?;
-                                                """.formatted(table(Table.DRIVER), table(Table.PIT_STOP));
+                """.formatted(Table.DRIVER, Table.PIT_STOP);
 
         // init connection
         Connection connection = DBConnection.GetConnection();

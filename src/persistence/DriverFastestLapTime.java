@@ -42,8 +42,8 @@ public class DriverFastestLapTime extends Query {
                          %s AS c
                          ON ra.circuitId = c.circuitId
                 WHERE    d.driverId = ?
-                GROUP BY d.driverId, c.circuitId, c.name;""".formatted(table(Table.DRIVER),
-                table(Table.RESULT), table(Table.RACE), table(Table.CIRCUIT));
+                GROUP BY d.driverId, c.circuitId, c.name;""".formatted(Table.DRIVER, Table.RESULT, Table.RACE,
+                Table.CIRCUIT);
 
         Connection connection = DBConnection.GetConnection();
 

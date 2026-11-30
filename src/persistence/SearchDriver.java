@@ -47,7 +47,7 @@ public class SearchDriver extends Query {
                 WHERE    forename LIKE ?
                          OR surname LIKE ?
                 ORDER BY forename;
-                                """.formatted(table(Table.DRIVER));
+                """.formatted(Table.DRIVER);
 
         Connection connection = DBConnection.GetConnection();
 

@@ -26,7 +26,7 @@ public class SelectDriverByID extends Query {
                 SELECT *
                 FROM   %s
                 WHERE  driverId = ?;
-                                                """.formatted(table(Table.DRIVER));
+                """.formatted(Table.DRIVER);
 
         // init connection
         Connection connection = DBConnection.GetConnection();

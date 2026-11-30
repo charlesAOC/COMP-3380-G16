@@ -42,8 +42,7 @@ public class DriverPodium extends Query {
                 WHERE  d.driverId = ?
                        AND re.position IN (1, 2, 3)
                 ORDER BY ra.year DESC;
-                                """.formatted(table(Table.DRIVER),
-                table(Table.RESULT), table(Table.RACE), table(Table.CIRCUIT));
+                """.formatted(Table.DRIVER, Table.RESULT, Table.RACE, Table.CIRCUIT);
 
         Connection connection = DBConnection.GetConnection();
 

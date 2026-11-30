@@ -39,8 +39,7 @@ public class DriverConstructors extends Query {
                          %s AS c
                          ON r.constructorId = c.constructorId
                 WHERE    d.driverId = ?;
-                """.formatted(table(Table.DRIVER),
-                table(Table.RESULT), table(Table.CONSTRUCTOR));
+                """.formatted(Table.DRIVER, Table.RESULT, Table.CONSTRUCTOR);
 
         Connection connection = DBConnection.GetConnection();
 

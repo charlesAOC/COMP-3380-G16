@@ -40,7 +40,7 @@ public class DriverFinishPos extends Query {
                          ON d.driverId = r.driverId
                 WHERE    d.driverId = ?
                 GROUP BY d.driverId, r.position
-                ORDER BY r.position;""".formatted(table(Table.DRIVER), table(Table.RESULT));
+                ORDER BY r.position;""".formatted(Table.DRIVER, Table.RESULT);
 
         Connection connection = DBConnection.GetConnection();
 

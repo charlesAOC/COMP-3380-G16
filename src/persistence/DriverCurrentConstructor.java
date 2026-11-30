@@ -36,8 +36,7 @@ public class DriverCurrentConstructor extends Query {
                          ON r.raceId = ra.raceId
                 WHERE    d.driverId = ?
                 ORDER BY ra.year DESC;
-                                                """.formatted(table(Table.DRIVER), table(Table.RESULT),
-                table(Table.CONSTRUCTOR), table(Table.RACE));
+                """.formatted(Table.DRIVER, Table.RESULT, Table.CONSTRUCTOR, Table.RACE);
 
         // init connection
         Connection connection = DBConnection.GetConnection();

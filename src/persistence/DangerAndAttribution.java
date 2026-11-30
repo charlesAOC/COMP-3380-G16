@@ -21,10 +21,10 @@ public class DangerAndAttribution extends Query {
         Connection connection = DBConnection.GetConnection();
 
         String query = "SELECT ci.name AS circuit_name, COUNT(r.resultId) AS total_dnfs " +
-                "FROM " + table(Table.RESULT) + " r " +
-                "JOIN " + table(Table.RACE) + " ra ON r.raceId = ra.raceId " +
-                "JOIN " + table(Table.CIRCUIT) + " ci ON ra.circuitId = ci.circuitId " +
-                "JOIN " + table(Table.STATUS) + " s ON r.statusId = s.statusId " +
+                "FROM " + Table.RESULT + " r " +
+                "JOIN " + Table.RACE + " ra ON r.raceId = ra.raceId " +
+                "JOIN " + Table.CIRCUIT + " ci ON ra.circuitId = ci.circuitId " +
+                "JOIN " + Table.STATUS + " s ON r.statusId = s.statusId " +
                 "WHERE s.status != 'Finished' AND s.status NOT LIKE '+%' " +
                 "GROUP BY ci.circuitId, ci.name " +
                 "ORDER BY total_dnfs DESC";
