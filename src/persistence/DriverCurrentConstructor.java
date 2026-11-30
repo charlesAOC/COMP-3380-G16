@@ -24,12 +24,6 @@ public class DriverCurrentConstructor extends Query {
         // extract the search term
         String driverId = args[0].trim();
 
-        // handle invalid inputs
-        if (!Strings.IsValidCell(driverId)) {
-            Prompter.PromptInvalidArgs();
-            return;
-        }
-
         String str = """
                 SELECT   TOP (1) c.name
                 FROM     %s AS d

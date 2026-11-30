@@ -29,12 +29,6 @@ public class DriverConstructors extends Query {
     public void executeQuery(String... args) {
         String driverId = args[0].trim();
 
-        // handle invalid inputs
-        if (!Strings.IsValidCell(driverId)) {
-            Prompter.PromptInvalidArgs();
-            return;
-        }
-
         String str = """
                 SELECT DISTINCT d.driverId,
                          c.name

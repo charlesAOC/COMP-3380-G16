@@ -35,12 +35,6 @@ public class DriverFastestSpeed extends Query {
         // extract the search term
         String driverId = args[0].trim();
 
-        // handle invalid inputs
-        if (!Strings.IsValidCell(driverId)) {
-            Prompter.PromptInvalidArgs();
-            return;
-        }
-
         String str = """
                 SELECT max(r.fastestLapSpeed) AS mph
                 FROM   %s AS d

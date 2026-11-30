@@ -31,12 +31,6 @@ public class DriverFinishPos extends Query {
 
         String driverId = args[0].trim();
 
-        // handle invalid inputs
-        if (!Strings.IsValidCell(driverId)) {
-            Prompter.PromptInvalidArgs();
-            return;
-        }
-
         String str = """
                 SELECT   d.driverId,
                          r.position,

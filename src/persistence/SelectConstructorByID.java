@@ -30,12 +30,6 @@ public class SelectConstructorByID extends Query {
         // extract the search term
         String constructorId = args[0].trim();
 
-        // handle invalid inputs
-        if (!Strings.IsValidCell(constructorId)) {
-            Prompter.PromptInvalidArgs();
-            return;
-        }
-
         String str = """
                 SELECT *
                 FROM   %s
