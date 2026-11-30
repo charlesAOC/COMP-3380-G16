@@ -3,6 +3,7 @@ package logic;
 import java.util.Map;
 
 import persistence.ConstructorActiveDrivers;
+import persistence.ConstructorAvgPolDif;
 import persistence.ConstructorAvgPos;
 import persistence.ConstructorDrivers;
 import persistence.ConstructorRacingYears;
@@ -31,6 +32,7 @@ public class ConstructorQueryServices extends DriverQueryServices {
             Map.entry("set", () -> SetID(USERARG)),
             Map.entry("search", () -> new SearchConstructor().executeQuery(USERARG)),
             Map.entry("drivers", () -> new ConstructorDrivers().executeQuery(IsSet() ? ID : USERARG)),
+            Map.entry("svf", () -> new ConstructorAvgPolDif().executeQuery(IsSet() ? ID : USERARG)),
             Map.entry("bio", () -> DisplayConstructorBio(IsSet() ? ID : USERARG)),
             Map.entry("clear", () -> Prompter.ClearConsole()),
             Map.entry("back", () -> LeaveMode()));
@@ -59,6 +61,8 @@ public class ConstructorQueryServices extends DriverQueryServices {
                 .println("search <name>                 - search for drivers with <name> in their name/constructorRef");
         System.out.println("set <constructorId>           - Set/unset <constructorId> in memory");
         System.out.println("bio <constructorId>           - Display bio for <constructorId>");
+        System.out.println(
+                "svf <constructorId>           - Display avg finish pos. for each starting pos. for <constructorId>");
         System.out.println("drivers <constructorId>       - Display all drivers that have raced for <constructorId>");
         System.out.println();
     }
