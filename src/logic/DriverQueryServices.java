@@ -1,5 +1,6 @@
 package logic;
 
+import java.util.Arrays;
 import java.util.Map;
 
 import logic.util.Strings;
@@ -25,6 +26,7 @@ public class DriverQueryServices extends QueryServices {
 
     // class prop to hold ID. makes driver querying easier
     protected static String ID = null;
+    private static String[] REQIURED = { "bio", "fin", "flt", "con", "pod", };
 
     /**
      * Map to organise queries
@@ -53,20 +55,43 @@ public class DriverQueryServices extends QueryServices {
      */
     public static boolean Execute(String cmd, String arg) {
 
-        // set static field
-        USERARG = arg;
-
         boolean commandFound = false;
 
         // check if command exists
         if (map.get(cmd) != null) {
 
-            commandFound = true;
+            // check if its a command requiring integer ID
+            boolean mustBeNumeric = Arrays.stream(REQIURED).anyMatch(val -> val.equals(cmd));
 
-            // run command
-            map.get(cmd).run();
+            try {
+
+                // if ID ist stored and has to be numeric. perform validation check
+                if (mustBeNumeric && !IsSet()) {
+                    Integer.parseInt(arg);
+
+                    // additional check for valid arg
+                    if (!Strings.IsValidCell(arg)) {
+                        Prompter.PromptInvalidArgs();
+                        return commandFound;
+                    }
+                }
+
+                // set static field
+                USERARG = arg;
+
+                // run command
+                map.get(cmd).run();
+
+            } catch (NumberFormatException e) {
+
+                // terminate here if args are invalid and cmd is not search
+                Prompter.PromptInvalidArgs();
+            } finally {
+
+                // set command found
+                commandFound = true;
+            }
         }
-
         return commandFound;
     }
 
@@ -94,11 +119,6 @@ public class DriverQueryServices extends QueryServices {
      */
     private static void DisplayDriverBio(String driverId) {
 
-        if (!Strings.IsValidCell(driverId)) {
-            Prompter.PromptInvalidArgs();
-            return;
-        }
-
         // print header for bio
         Printer.PrintBioHeader();
 
@@ -124,28 +144,7 @@ public class DriverQueryServices extends QueryServices {
      * @param id id to store in memory
      */
     protected static void SetID(String id) {
-
-        String errorMsg = "Invalid ID. Please enter a number OR search IDs with search <name>";
-
-        // make sure id isnt null or blank
-        if (!Strings.IsValidCell(id)) {
-            System.out.println(errorMsg);
-            return;
-        }
-
-        try {
-            // test that it is a valid number
-            Integer.parseInt(id);
-
-            Prompter.PromptInvalidArgs();
-
-            SetID(id, UserInterface.getUIMode().getPrompt());
-        } catch (NumberFormatException e) {
-
-            // if non-integer is passed
-            System.out.println(errorMsg);
-        }
-
+        SetID(id, UserInterface.getUIMode().getPrompt());
     }
 
     /**
@@ -158,15 +157,31 @@ public class DriverQueryServices extends QueryServices {
 
         // prompt user
         if (Strings.IsValidCell(id)) {
-            System.out.println(uiMode + ": <" + id + "> has been saved in memory.");
-            System.out.println(uiMode + " no longer needs to be passed with each command.");
-            System.out.println("Enter 'set' with NO %s to unset.".formatted(uiMode));
+
+            try {
+                // test that it is a valid number
+                Integer.parseInt(id);
+
+                System.out.println(uiMode + ": <" + id + "> has been saved in memory.");
+                System.out.println(uiMode + " no longer needs to be passed with each command.");
+                System.out.println("Enter 'set' with NO %s to unset.".formatted(uiMode));
+
+                // set prop
+                ID = id;
+
+            } catch (NumberFormatException e) {
+
+                // if non-integer is passed
+                Prompter.PromptInvalidArgs();
+                ID = null;
+                return;
+            }
         } else {
             System.out.println(uiMode + ": <" + ID + "> has been removed from memory.");
-        }
 
-        // set prop
-        ID = id;
+            // set prop
+            ID = null;
+        }
     }
 
     /**

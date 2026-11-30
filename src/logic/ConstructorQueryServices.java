@@ -1,5 +1,6 @@
 package logic;
 
+import java.util.Arrays;
 import java.util.Map;
 
 import logic.util.Strings;
@@ -13,6 +14,9 @@ import ui.Prompter;
  * class handles queries pertaining to constructors
  */
 public class ConstructorQueryServices extends DriverQueryServices {
+
+    // fields requiring integer args
+    private static String[] REQIURED = { "bio" };
 
     /**
      * Map to organise queries
@@ -37,20 +41,43 @@ public class ConstructorQueryServices extends DriverQueryServices {
      */
     public static boolean Execute(String cmd, String arg) {
 
-        // set static field
-        USERARG = arg;
-
         boolean commandFound = false;
 
         // check if command exists
         if (map.get(cmd) != null) {
 
-            commandFound = true;
+            // check if its a command requiring integer ID
+            boolean mustBeNumeric = Arrays.stream(REQIURED).anyMatch(val -> val.equals(cmd));
 
-            // run command
-            map.get(cmd).run();
+            try {
+
+                // if ID ist stored and has to be numeric. perform validation check
+                if (mustBeNumeric && !IsSet()) {
+                    Integer.parseInt(arg);
+
+                    // additional check for valid arg
+                    if (!Strings.IsValidCell(arg)) {
+                        Prompter.PromptInvalidArgs();
+                        return commandFound;
+                    }
+                }
+
+                // set static field
+                USERARG = arg;
+
+                // run command
+                map.get(cmd).run();
+
+            } catch (NumberFormatException e) {
+
+                // terminate here if args are invalid and cmd is not search
+                Prompter.PromptInvalidArgs();
+            } finally {
+
+                // set command found
+                commandFound = true;
+            }
         }
-
         return commandFound;
     }
 
@@ -75,11 +102,6 @@ public class ConstructorQueryServices extends DriverQueryServices {
      * @param id for constructor to display bio
      */
     private static void DisplayConstructorBio(String id) {
-
-        if (!Strings.IsValidCell(id)) {
-            Prompter.PromptInvalidArgs();
-            return;
-        }
 
         // print header for bio
         Printer.PrintBioHeader();
