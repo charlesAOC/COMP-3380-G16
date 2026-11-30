@@ -1,6 +1,5 @@
 package logic;
 
-import java.util.Arrays;
 import java.util.Map;
 
 import logic.util.Strings;
@@ -25,7 +24,7 @@ import ui.UserInterface;
 public class DriverQueryServices extends QueryServices {
 
     // class prop to hold ID. makes driver querying easier
-    protected static String ID = null;
+    // protected static String ID = null;
     private static String[] REQIURED = { "bio", "fin", "flt", "con", "pod", };
 
     /**
@@ -57,55 +56,6 @@ public class DriverQueryServices extends QueryServices {
 
         // execute cmd
         return Execute(cmd, arg, MAP, REQIURED);
-    }
-
-    /**
-     * helper method execute UI commands.
-     * The main method that is called by the UI to perform user commands
-     * 
-     * @param cmd command to run
-     * @param arg argument passed with command
-     * @return true if command was recognised and executed | false otherwise
-     */
-    protected static boolean Execute(String cmd, String arg, Map<String, Runnable> map, String[] required) {
-        boolean commandFound = false;
-
-        // check if command exists
-        if (map.get(cmd) != null) {
-
-            // check if its a command requiring integer ID
-            boolean mustBeNumeric = Arrays.stream(required).anyMatch(val -> val.equals(cmd));
-
-            try {
-
-                // if ID ist stored and has to be numeric. perform validation check
-                if (mustBeNumeric && !IsSet()) {
-                    Integer.parseInt(arg);
-
-                    // additional check for valid arg
-                    if (!Strings.IsValidCell(arg)) {
-                        Prompter.PromptInvalidArgs();
-                        return commandFound;
-                    }
-                }
-
-                // set static field
-                USERARG = arg;
-
-                // run command
-                map.get(cmd).run();
-
-            } catch (NumberFormatException e) {
-
-                // terminate here if args are invalid and cmd is not search
-                Prompter.PromptInvalidArgs();
-            } finally {
-
-                // set command found
-                commandFound = true;
-            }
-        }
-        return commandFound;
     }
 
     // print the help prompt
@@ -195,15 +145,6 @@ public class DriverQueryServices extends QueryServices {
             // set prop
             ID = null;
         }
-    }
-
-    /**
-     * check if the ID was set
-     * 
-     * @return true if ID is not null
-     */
-    protected static boolean IsSet() {
-        return ID != null;
     }
 
     /**
