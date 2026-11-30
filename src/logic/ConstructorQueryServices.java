@@ -3,6 +3,7 @@ package logic;
 import java.util.Map;
 
 import persistence.ConstructorActiveDrivers;
+import persistence.ConstructorAvgPos;
 import persistence.ConstructorDrivers;
 import persistence.ConstructorRacingYears;
 import persistence.SearchConstructor;
@@ -81,6 +82,9 @@ public class ConstructorQueryServices extends DriverQueryServices {
 
         // get active drivers
         new ConstructorActiveDrivers().executeQuery(id);
+
+        // average finish position
+        new ConstructorAvgPos().executeQuery(id);
 
         // print footer
         Printer.PirntBioFooter();
