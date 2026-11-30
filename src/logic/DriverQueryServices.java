@@ -12,10 +12,10 @@ import persistence.DriverFinishPos;
 import persistence.DriverPodium;
 import persistence.SearchDriver;
 import persistence.SelectDriverByID;
-import ui.Printer;
-import ui.Prompter;
-import ui.UIMode;
 import ui.UserInterface;
+import ui.util.Printer;
+import ui.util.Prompter;
+import ui.util.UIMode;
 
 /**
  * DriverQueryServices

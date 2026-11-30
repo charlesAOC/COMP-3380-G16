@@ -1,9 +1,8 @@
-package ui;
+package ui.util;
 
 import java.util.Scanner;
 
 import logic.ScannerHelper;
-import ui.util.TabData;
 
 /**
  * Pagination

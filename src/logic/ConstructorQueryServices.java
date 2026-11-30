@@ -4,8 +4,8 @@ import java.util.Map;
 
 import persistence.SearchConstructor;
 import persistence.SelectConstructorByID;
-import ui.Printer;
-import ui.Prompter;
+import ui.util.Printer;
+import ui.util.Prompter;
 
 /**
  * ConstructorQueryServices

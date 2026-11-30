@@ -16,8 +16,8 @@ import logic.Table;
 import logic.util.Constants;
 import persistence.DropTable;
 import persistence.SelectAll;
-import ui.Pagination;
-import ui.Printer;
+import ui.util.Pagination;
+import ui.util.Printer;
 import ui.util.TabData;
 
 /**
