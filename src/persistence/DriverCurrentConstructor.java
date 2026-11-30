@@ -9,14 +9,17 @@ import logic.DBConnection;
 import logic.Table;
 import ui.Printer;
 
+/**
+ * DriverCurrentConstructor
+ * a drivers current constructor
+ */
 public class DriverCurrentConstructor extends Query {
 
-    @Override
-    public void executeQuery() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'executeQuery'");
-    }
-
+    /**
+     * drivers current constructor
+     * 
+     * @see persistence.Query#executeQuery(java.lang.String[])
+     */
     @Override
     public void executeQuery(String... args) {
         // extract the search term
