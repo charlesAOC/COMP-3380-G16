@@ -6,8 +6,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 
 import logic.DBConnection;
-import logic.TableName;
-import logic.util.Strings;
+import logic.Table;
 import ui.Printer;
 import ui.Prompter;
 import ui.util.TabData;
@@ -31,12 +30,6 @@ public class DriverFinishPos extends Query {
 
         String driverId = args[0].trim();
 
-        // handle invalid inputs
-        if (!Strings.IsValidCell(driverId)) {
-            Prompter.PromptInvalidArgs();
-            return;
-        }
-
         String str = """
                 SELECT   d.driverId,
                          r.position,
@@ -47,7 +40,7 @@ public class DriverFinishPos extends Query {
                          ON d.driverId = r.driverId
                 WHERE    d.driverId = ?
                 GROUP BY d.driverId, r.position
-                ORDER BY r.position;""".formatted(table(TableName.DRIVER), table(TableName.RESULT));
+                ORDER BY r.position;""".formatted(Table.DRIVER, Table.RESULT);
 
         Connection connection = DBConnection.GetConnection();
 

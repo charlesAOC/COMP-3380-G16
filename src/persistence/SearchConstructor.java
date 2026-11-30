@@ -6,7 +6,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 
 import logic.DBConnection;
-import logic.TableName;
+import logic.Table;
 import logic.util.Strings;
 import ui.Printer;
 import ui.Prompter;
@@ -33,7 +33,7 @@ public class SearchConstructor extends Query {
                 WHERE    name LIKE ?
                          OR constructorRef LIKE ?
                 ORDER BY name;
-                """.formatted(table(TableName.CONSTRUCTOR));
+                """.formatted(Table.CONSTRUCTOR);
 
         Connection connection = DBConnection.GetConnection();
 

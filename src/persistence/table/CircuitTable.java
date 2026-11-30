@@ -11,9 +11,8 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
-import logic.AccountHelper;
 import logic.DBConnection;
-import logic.TableName;
+import logic.Table;
 import logic.util.Constants;
 import persistence.DropTable;
 import persistence.SelectAll;
@@ -26,7 +25,7 @@ import ui.util.TabData;
  */
 public class CircuitTable implements F1Table {
 
-    private final String tableName = TableName.CIRCUIT.getTableName();
+    private final String tableName = Table.CIRCUIT.getName();
 
     /**
      * (non-Javadoc)
@@ -35,24 +34,23 @@ public class CircuitTable implements F1Table {
      */
     @Override
     public void createTable() throws SQLException {
-        String username = AccountHelper.GetUsername(); // get the username for the session
 
         // create statement for circuite table
         String str = """
-                IF OBJECT_ID(N'%1$s.%2$s', N'U') IS NULL
+                IF OBJECT_ID(N'%s', N'U') IS NULL
                 BEGIN
-                    CREATE TABLE %1$s.%2$s (
+                    CREATE TABLE %<s (
                         circuitId  INT           PRIMARY KEY NOT NULL,
-                        circuitRef VARCHAR (%3$d)  NOT NULL UNIQUE,
-                        name       VARCHAR (%3$d) NOT NULL UNIQUE,
-                        location   VARCHAR (%3$d) NOT NULL,
-                        country    VARCHAR (%3$d) NOT NULL,
+                        circuitRef VARCHAR (%d)  NOT NULL UNIQUE,
+                        name       VARCHAR (%<d) NOT NULL UNIQUE,
+                        location   VARCHAR (%<d) NOT NULL,
+                        country    VARCHAR (%<d) NOT NULL,
                         lat        FLOAT          NOT NULL,
                         lng        FLOAT          NOT NULL,
                         alt        INT            NOT NULL
                     );
                 END
-                            """.formatted(username, tableName, Constants.MAX_COLUMN_LENGTH);
+                            """.formatted(Table.CIRCUIT, Constants.MAX_COLUMN_LENGTH);
 
         // create the statement then execute it
         Statement stmt = DBConnection.GetConnection().createStatement();
@@ -69,7 +67,7 @@ public class CircuitTable implements F1Table {
 
         // insert query
         String str = """
-                INSERT  INTO %s.%s (
+                INSERT  INTO %s (
                     circuitId,
                     circuitRef,
                     name,
@@ -80,7 +78,7 @@ public class CircuitTable implements F1Table {
                     alt
                 )
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?);
-                        """.formatted(AccountHelper.GetUsername(), tableName);
+                        """.formatted(Table.CIRCUIT);
         ;
 
         // prepared statement to be executed
@@ -145,7 +143,7 @@ public class CircuitTable implements F1Table {
      */
     @Override
     public void dropTable() throws SQLException {
-        DropTable.DropATable(tableName);
+        DropTable.DropATable(Table.CIRCUIT.toString());
     }
 
     // getter
@@ -161,7 +159,7 @@ public class CircuitTable implements F1Table {
     @Override
     public void selectAll() throws SQLException {
         // perform selct * from table_name query
-        ResultSet res = SelectAll.SelectAllFromTable(tableName);
+        ResultSet res = SelectAll.SelectAllFromTable(Table.CIRCUIT.toString());
 
         // output configuration
         TabData[] colData = {

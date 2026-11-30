@@ -6,10 +6,8 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 
 import logic.DBConnection;
-import logic.TableName;
-import logic.util.Strings;
+import logic.Table;
 import ui.Printer;
-import ui.Prompter;
 
 /**
  * DriverFastestSpeed
@@ -35,12 +33,6 @@ public class DriverFastestSpeed extends Query {
         // extract the search term
         String driverId = args[0].trim();
 
-        // handle invalid inputs
-        if (!Strings.IsValidCell(driverId)) {
-            Prompter.PromptInvalidArgs();
-            return;
-        }
-
         String str = """
                 SELECT max(r.fastestLapSpeed) AS mph
                 FROM   %s AS d
@@ -48,7 +40,7 @@ public class DriverFastestSpeed extends Query {
                        %s AS r
                        ON d.driverId = r.driverId
                 WHERE  d.driverId = ?;
-                                """.formatted(table(TableName.DRIVER), table(TableName.RESULT));
+                """.formatted(Table.DRIVER, Table.RESULT);
 
         // init connection
         Connection connection = DBConnection.GetConnection();

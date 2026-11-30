@@ -11,9 +11,8 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
-import logic.AccountHelper;
 import logic.DBConnection;
-import logic.TableName;
+import logic.Table;
 import logic.util.Constants;
 import persistence.DropTable;
 import persistence.SelectAll;
@@ -27,7 +26,7 @@ import ui.util.TabData;
  */
 public class ConstructorStandingTable implements F1Table {
 
-    private final String tableName = TableName.CONSTRUCTOR_STANDING.getTableName();
+    private final String tableName = Table.CONSTRUCTOR_STANDING.getName();
 
     /**
      * (non-Javadoc)
@@ -36,24 +35,21 @@ public class ConstructorStandingTable implements F1Table {
      */
     @Override
     public void createTable() throws SQLException {
-        String username = AccountHelper.GetUsername(); // get the username for the session
-        String raceTable = TableName.RACE.getTableName();
-        String constructorTable = TableName.CONSTRUCTOR.getTableName();
 
         // create statement for constructor standings table
         String str = """
-                IF OBJECT_ID(N'%1$s.%2$s', N'U') IS NULL
+                IF OBJECT_ID(N'%s', N'U') IS NULL
                 BEGIN
-                    CREATE TABLE %1$s.%2$s (
+                    CREATE TABLE %<s (
                         constructorStandingsId INT PRIMARY KEY NOT NULL,
-                        raceId                 INT FOREIGN KEY REFERENCES %1$s.%3$s (raceId) NOT NULL,
-                        constructorId          INT FOREIGN KEY REFERENCES %1$s.%4$s (constructorId) NOT NULL,
+                        raceId                 INT FOREIGN KEY REFERENCES %s (raceId) NOT NULL,
+                        constructorId          INT FOREIGN KEY REFERENCES %s (constructorId) NOT NULL,
                         points                 DECIMAL NOT NULL,
                         position               INT NOT NULL,
                         wins                   INT NOT NULL
                     );
                 END
-                """.formatted(username, tableName, raceTable, constructorTable);
+                """.formatted(Table.CONSTRUCTOR_STANDING, Table.RACE, Table.CONSTRUCTOR);
 
         // create the statement then execute it
         Statement stmt = DBConnection.GetConnection().createStatement();
@@ -70,7 +66,7 @@ public class ConstructorStandingTable implements F1Table {
 
         // insert query
         String str = """
-                INSERT  INTO %s.%s (
+                INSERT  INTO %s (
                     constructorStandingsId,
                     raceId,
                     constructorId,
@@ -79,7 +75,7 @@ public class ConstructorStandingTable implements F1Table {
                     wins
                 )
                 VALUES (?, ?, ?, ?, ?, ?);
-                        """.formatted(AccountHelper.GetUsername(), tableName);
+                        """.formatted(Table.CONSTRUCTOR_STANDING);
         ;
 
         // prepared statement to be executed
@@ -143,7 +139,7 @@ public class ConstructorStandingTable implements F1Table {
      */
     @Override
     public void dropTable() throws SQLException {
-        DropTable.DropATable(tableName);
+        DropTable.DropATable(Table.CONSTRUCTOR_STANDING.toString());
     }
 
     // getter
@@ -160,7 +156,7 @@ public class ConstructorStandingTable implements F1Table {
     public void selectAll() throws SQLException {
 
         // perform selct * from table_name query
-        ResultSet res = SelectAll.SelectAllFromTable(tableName);
+        ResultSet res = SelectAll.SelectAllFromTable(Table.CONSTRUCTOR_STANDING.toString());
 
         // output configuration
         TabData[] colData = {

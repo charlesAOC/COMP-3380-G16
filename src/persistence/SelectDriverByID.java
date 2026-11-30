@@ -6,10 +6,8 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 
 import logic.DBConnection;
-import logic.TableName;
-import logic.util.Strings;
+import logic.Table;
 import ui.Printer;
-import ui.Prompter;
 
 /**
  * SelectDriverByID
@@ -24,17 +22,11 @@ public class SelectDriverByID extends Query {
         // extract the search term
         String driverId = args[0].trim();
 
-        // handle invalid inputs
-        if (!Strings.IsValidCell(driverId)) {
-            Prompter.PromptInvalidArgs();
-            return;
-        }
-
         String str = """
                 SELECT *
                 FROM   %s
                 WHERE  driverId = ?;
-                                                """.formatted(table(TableName.DRIVER));
+                """.formatted(Table.DRIVER);
 
         // init connection
         Connection connection = DBConnection.GetConnection();

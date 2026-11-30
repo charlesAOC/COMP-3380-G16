@@ -11,9 +11,8 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
-import logic.AccountHelper;
 import logic.DBConnection;
-import logic.TableName;
+import logic.Table;
 import logic.util.Constants;
 import persistence.DropTable;
 import persistence.SelectAll;
@@ -27,7 +26,7 @@ import ui.util.TabData;
  */
 public class PitStopTable implements F1Table {
 
-    private final String tableName = TableName.PIT_STOP.getTableName();
+    private final String tableName = Table.PIT_STOP.getName();
 
     /**
      * (non-Javadoc)
@@ -36,17 +35,14 @@ public class PitStopTable implements F1Table {
      */
     @Override
     public void createTable() throws SQLException {
-        String username = AccountHelper.GetUsername(); // get the username for the session
-        String raceTable = TableName.RACE.getTableName();
-        String driverTable = TableName.DRIVER.getTableName();
 
         // create statement for pit stops table
         String str = """
-                IF OBJECT_ID(N'%1$s.%2$s', N'U') IS NULL
+                IF OBJECT_ID(N'%s', N'U') IS NULL
                 BEGIN
-                    CREATE TABLE %1$s.%2$s (
-                        raceId       INT FOREIGN KEY REFERENCES %1$s.%3$s (raceId) NOT NULL,
-                        driverId     INT FOREIGN KEY REFERENCES %1$s.%4$s (driverId) NOT NULL,
+                    CREATE TABLE %<s (
+                        raceId       INT FOREIGN KEY REFERENCES %s (raceId) NOT NULL,
+                        driverId     INT FOREIGN KEY REFERENCES %s (driverId) NOT NULL,
                         stop         INT NOT NULL,
                         lap          INT NOT NULL,
                         milliseconds INT NOT NULL,
@@ -54,7 +50,7 @@ public class PitStopTable implements F1Table {
                     );
                 END
 
-                """.formatted(username, tableName, raceTable, driverTable);
+                """.formatted(Table.PIT_STOP, Table.RACE, Table.DRIVER);
 
         // create the statement then execute it
         Statement stmt = DBConnection.GetConnection().createStatement();
@@ -71,7 +67,7 @@ public class PitStopTable implements F1Table {
 
         // insert query
         String str = """
-                INSERT  INTO %s.%s (
+                INSERT  INTO %s (
                     raceId,
                     driverId,
                     stop,
@@ -79,7 +75,7 @@ public class PitStopTable implements F1Table {
                     milliseconds
                 )
                 VALUES (?, ?, ?, ?, ?);
-                        """.formatted(AccountHelper.GetUsername(), tableName);
+                        """.formatted(Table.PIT_STOP);
         ;
 
         // prepared statement to be executed
@@ -142,7 +138,7 @@ public class PitStopTable implements F1Table {
      */
     @Override
     public void dropTable() throws SQLException {
-        DropTable.DropATable(tableName);
+        DropTable.DropATable(Table.PIT_STOP.toString());
     }
 
     // getter
@@ -159,7 +155,7 @@ public class PitStopTable implements F1Table {
     public void selectAll() throws SQLException {
 
         // perform selct * from table_name query
-        ResultSet res = SelectAll.SelectAllFromTable(tableName);
+        ResultSet res = SelectAll.SelectAllFromTable(Table.PIT_STOP.toString());
 
         // output configuration
         TabData[] colData = {

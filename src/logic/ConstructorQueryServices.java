@@ -2,7 +2,6 @@ package logic;
 
 import java.util.Map;
 
-import logic.util.Strings;
 import persistence.SearchConstructor;
 import persistence.SelectConstructorByID;
 import ui.Printer;
@@ -14,12 +13,15 @@ import ui.Prompter;
  */
 public class ConstructorQueryServices extends DriverQueryServices {
 
+    // fields requiring integer args
+    private static String[] REQIURED = { "bio" };
+
     /**
      * Map to organise queries
      * Key -> console command
      * Value -> function corresponding to command
      */
-    private static final Map<String, Runnable> map = Map.ofEntries(
+    private static final Map<String, Runnable> MAP = Map.ofEntries(
             Map.entry("h", () -> printHelp()),
             Map.entry("set", () -> SetID(USERARG)),
             Map.entry("search", () -> new SearchConstructor().executeQuery(USERARG)),
@@ -37,21 +39,7 @@ public class ConstructorQueryServices extends DriverQueryServices {
      */
     public static boolean Execute(String cmd, String arg) {
 
-        // set static field
-        USERARG = arg;
-
-        boolean commandFound = false;
-
-        // check if command exists
-        if (map.get(cmd) != null) {
-
-            commandFound = true;
-
-            // run command
-            map.get(cmd).run();
-        }
-
-        return commandFound;
+        return Execute(cmd, arg, MAP, REQIURED);
     }
 
     // print the help prompt
@@ -75,11 +63,6 @@ public class ConstructorQueryServices extends DriverQueryServices {
      * @param id for constructor to display bio
      */
     private static void DisplayConstructorBio(String id) {
-
-        if (!Strings.IsValidCell(id)) {
-            Prompter.PromptInvalidArgs();
-            return;
-        }
 
         // print header for bio
         Printer.PrintBioHeader();

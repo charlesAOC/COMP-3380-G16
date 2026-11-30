@@ -124,7 +124,7 @@ public class QueryServices {
         } else {
 
             try {
-                TableName table = TableName.valueOf(arg.toUpperCase());
+                Table table = Table.valueOf(arg.toUpperCase());
                 TableServices.SelectAllFrom(table);
 
             } catch (IllegalArgumentException e) {
@@ -140,8 +140,8 @@ public class QueryServices {
 
     // print table names
     private static void PrintTables() {
-        for (TableName table : TableName.values()) {
-            System.out.println(table);
+        for (Table table : Table.values()) {
+            System.out.println(table.getName());
         }
     }
 

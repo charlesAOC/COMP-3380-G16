@@ -6,10 +6,8 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 
 import logic.DBConnection;
-import logic.TableName;
-import logic.util.Strings;
+import logic.Table;
 import ui.Printer;
-import ui.Prompter;
 
 public class DriverCurrentConstructor extends Query {
 
@@ -23,12 +21,6 @@ public class DriverCurrentConstructor extends Query {
     public void executeQuery(String... args) {
         // extract the search term
         String driverId = args[0].trim();
-
-        // handle invalid inputs
-        if (!Strings.IsValidCell(driverId)) {
-            Prompter.PromptInvalidArgs();
-            return;
-        }
 
         String str = """
                 SELECT   TOP (1) c.name
@@ -44,8 +36,7 @@ public class DriverCurrentConstructor extends Query {
                          ON r.raceId = ra.raceId
                 WHERE    d.driverId = ?
                 ORDER BY ra.year DESC;
-                                                """.formatted(table(TableName.DRIVER), table(TableName.RESULT),
-                table(TableName.CONSTRUCTOR), table(TableName.RACE));
+                """.formatted(Table.DRIVER, Table.RESULT, Table.CONSTRUCTOR, Table.RACE);
 
         // init connection
         Connection connection = DBConnection.GetConnection();

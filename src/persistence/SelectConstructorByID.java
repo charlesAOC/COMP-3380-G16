@@ -6,10 +6,8 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 
 import logic.DBConnection;
-import logic.TableName;
-import logic.util.Strings;
+import logic.Table;
 import ui.Printer;
-import ui.Prompter;
 
 /**
  * SelectConstructorByID
@@ -30,17 +28,11 @@ public class SelectConstructorByID extends Query {
         // extract the search term
         String constructorId = args[0].trim();
 
-        // handle invalid inputs
-        if (!Strings.IsValidCell(constructorId)) {
-            Prompter.PromptInvalidArgs();
-            return;
-        }
-
         String str = """
                 SELECT *
                 FROM   %s
                 WHERE  constructorId = ?;
-                """.formatted(table(TableName.CONSTRUCTOR));
+                """.formatted(Table.CONSTRUCTOR);
 
         // init connection
         Connection connection = DBConnection.GetConnection();

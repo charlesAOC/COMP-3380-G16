@@ -11,9 +11,8 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
-import logic.AccountHelper;
 import logic.DBConnection;
-import logic.TableName;
+import logic.Table;
 import logic.util.Constants;
 import persistence.DropTable;
 import persistence.SelectAll;
@@ -26,7 +25,7 @@ import ui.util.TabData;
  */
 public class StatusTable implements F1Table {
 
-    private final String tableName = TableName.STATUS.getTableName();
+    private final String tableName = Table.STATUS.getName();
 
     /**
      * (non-Javadoc)
@@ -35,18 +34,17 @@ public class StatusTable implements F1Table {
      */
     @Override
     public void createTable() throws SQLException {
-        String username = AccountHelper.GetUsername();
 
         // create statement
         String str = """
-                        IF OBJECT_ID(N'%1$s.%2$s', N'U') IS NULL
+                        IF OBJECT_ID(N'%s', N'U') IS NULL
                         BEGIN
-                            CREATE TABLE %1$s.%2$s (
+                            CREATE TABLE %<s (
                                 statusId INT          PRIMARY KEY NOT NULL,
-                                status   VARCHAR (%3$d) NOT NULL UNIQUE
+                                status   VARCHAR (%d) NOT NULL UNIQUE
                             );
                         END
-                """.formatted(username, tableName, Constants.MAX_COLUMN_LENGTH);
+                """.formatted(Table.STATUS, Constants.MAX_COLUMN_LENGTH);
         ;
 
         // get db connection
@@ -70,12 +68,12 @@ public class StatusTable implements F1Table {
 
         // insert query
         String str = """
-                INSERT  INTO %s.%s (
+                INSERT  INTO %s (
                     statusId,
                     status
                 )
                 VALUES (?, ?);
-                        """.formatted(AccountHelper.GetUsername(), tableName);
+                        """.formatted(Table.STATUS);
         ;
 
         // prepared statement to be executed
@@ -135,7 +133,7 @@ public class StatusTable implements F1Table {
      */
     @Override
     public void dropTable() throws SQLException {
-        DropTable.DropATable(tableName);
+        DropTable.DropATable(Table.STATUS.toString());
     }
 
     // getter
@@ -152,7 +150,7 @@ public class StatusTable implements F1Table {
     public void selectAll() throws SQLException {
 
         // perform selct * from table_name query
-        ResultSet res = SelectAll.SelectAllFromTable(tableName);
+        ResultSet res = SelectAll.SelectAllFromTable(Table.STATUS.toString());
 
         // output configuration
         TabData[] colData = {

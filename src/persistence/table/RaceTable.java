@@ -13,9 +13,8 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.sql.Time;
 
-import logic.AccountHelper;
 import logic.DBConnection;
-import logic.TableName;
+import logic.Table;
 import logic.util.Constants;
 import logic.util.Strings;
 import persistence.DropTable;
@@ -30,7 +29,7 @@ import ui.util.TabData;
  */
 public class RaceTable implements F1Table {
 
-    private final String tableName = TableName.RACE.getTableName();
+    private final String tableName = Table.RACE.getName();
 
     /**
      * (non-Javadoc)
@@ -39,24 +38,22 @@ public class RaceTable implements F1Table {
      */
     @Override
     public void createTable() throws SQLException {
-        String username = AccountHelper.GetUsername(); // get the username for the session
-        String circuitTable = TableName.CIRCUIT.getTableName();
 
         // create statement for race table
         String str = """
-                IF OBJECT_ID(N'%1$s.%2$s', N'U') IS NULL
+                IF OBJECT_ID(N'%s', N'U') IS NULL
                 BEGIN
-                    CREATE TABLE %1$s.%2$s (
+                    CREATE TABLE %<s (
                         raceId    INT          PRIMARY KEY NOT NULL,
                         year      INT          NOT NULL,
                         round     INT          NOT NULL,
-                        circuitId INT          FOREIGN KEY REFERENCES %1$s.%4$s (circuitId) NOT NULL,
-                        name      VARCHAR (%3$d) NOT NULL,
+                        circuitId INT          FOREIGN KEY REFERENCES %s (circuitId) NOT NULL,
+                        name      VARCHAR (%d) NOT NULL,
                         date      DATE         NOT NULL,
                         time      TIME
                     );
                 END
-                """.formatted(username, tableName, Constants.MAX_COLUMN_LENGTH, circuitTable);
+                """.formatted(Table.RACE, Table.CIRCUIT, Constants.MAX_COLUMN_LENGTH);
 
         // create the statement then execute it
         Statement stmt = DBConnection.GetConnection().createStatement();
@@ -73,7 +70,7 @@ public class RaceTable implements F1Table {
 
         // insert query
         String str = """
-                INSERT  INTO %s.%s (
+                INSERT  INTO %s (
                     raceId,
                     year,
                     round,
@@ -83,7 +80,7 @@ public class RaceTable implements F1Table {
                     time
                 )
                 VALUES (?, ?, ?, ?, ?, ?, ?);
-                        """.formatted(AccountHelper.GetUsername(), tableName);
+                        """.formatted(Table.RACE);
         ;
 
         // prepared statement to be executed
@@ -148,7 +145,7 @@ public class RaceTable implements F1Table {
      */
     @Override
     public void dropTable() throws SQLException {
-        DropTable.DropATable(tableName);
+        DropTable.DropATable(Table.RACE.toString());
     }
 
     // getter
@@ -165,7 +162,7 @@ public class RaceTable implements F1Table {
     public void selectAll() throws SQLException {
 
         // perform selct * from table_name query
-        ResultSet res = SelectAll.SelectAllFromTable(tableName);
+        ResultSet res = SelectAll.SelectAllFromTable(Table.RACE.toString());
 
         // output configuration
         TabData[] colData = {

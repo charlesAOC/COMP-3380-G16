@@ -6,8 +6,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 
 import logic.DBConnection;
-import logic.TableName;
-import logic.util.Strings;
+import logic.Table;
 import ui.Printer;
 import ui.Prompter;
 import ui.util.TabData;
@@ -23,12 +22,6 @@ public class DriverPodium extends Query {
     public void executeQuery(String... args) {
 
         String driverId = args[0].trim();
-
-        // handle invalid inputs
-        if (!Strings.IsValidCell(driverId)) {
-            Prompter.PromptInvalidArgs();
-            return;
-        }
 
         String str = """
                 SELECT d.driverId,
@@ -49,8 +42,7 @@ public class DriverPodium extends Query {
                 WHERE  d.driverId = ?
                        AND re.position IN (1, 2, 3)
                 ORDER BY ra.year DESC;
-                                """.formatted(table(TableName.DRIVER),
-                table(TableName.RESULT), table(TableName.RACE), table(TableName.CIRCUIT));
+                """.formatted(Table.DRIVER, Table.RESULT, Table.RACE, Table.CIRCUIT);
 
         Connection connection = DBConnection.GetConnection();
 

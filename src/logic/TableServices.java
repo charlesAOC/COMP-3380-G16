@@ -153,10 +153,10 @@ public class TableServices {
      * @param table table to select all from
      * @throws SQLException on errors while selecting all
      */
-    public static void SelectAllFrom(TableName table) throws SQLException {
+    public static void SelectAllFrom(Table table) throws SQLException {
         boolean found = false;
         int count = 0;
-        String tableName = table.getTableName();
+        String tableName = table.getName();
 
         // loop through the tables
         while (!found && count < tables.length) {

@@ -7,8 +7,7 @@ import java.sql.SQLException;
 import java.sql.Statement;
 
 import logic.DBConnection;
-import logic.TableName;
-import logic.util.Strings;
+import logic.Table;
 import ui.Pagination;
 import ui.Printer;
 import ui.Prompter;
@@ -38,13 +37,10 @@ public class FastestPitStops extends Query {
                          %s AS race
                          ON race.raceId = pit.raceId
                 ORDER BY pit.milliseconds;
-                                """.formatted(table(TableName.DRIVER), table(TableName.PIT_STOP),
-                table(TableName.RACE));
+                """.formatted(Table.DRIVER, Table.PIT_STOP, Table.RACE);
 
-        // init connection
-        try (Connection connection = DBConnection.GetConnection()) {
-
-            Statement statement = connection.createStatement();
+        Connection connection = DBConnection.GetConnection();
+        try (Statement statement = connection.createStatement()) {
 
             ResultSet res = statement.executeQuery(str);
 
@@ -110,12 +106,6 @@ public class FastestPitStops extends Query {
         // extract the search term
         String driverId = args[0].trim();
 
-        // handle invalid inputs
-        if (!Strings.IsValidCell(driverId)) {
-            Prompter.PromptInvalidArgs();
-            return;
-        }
-
         String str = """
                 SELECT min(p.milliseconds)
                 FROM   %s AS d
@@ -123,7 +113,7 @@ public class FastestPitStops extends Query {
                        %s AS p
                        ON d.driverId = p.driverId
                 WHERE  d.driverId = ?;
-                                                """.formatted(table(TableName.DRIVER), table(TableName.PIT_STOP));
+                """.formatted(Table.DRIVER, Table.PIT_STOP);
 
         // init connection
         Connection connection = DBConnection.GetConnection();

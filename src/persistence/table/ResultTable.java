@@ -11,9 +11,8 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
-import logic.AccountHelper;
 import logic.DBConnection;
-import logic.TableName;
+import logic.Table;
 import logic.util.Constants;
 import logic.util.Strings;
 import logic.util.TimeConverter;
@@ -29,7 +28,7 @@ import ui.util.TabData;
  */
 public class ResultTable implements F1Table {
 
-    private final String tableName = TableName.RESULT.getTableName();
+    private final String tableName = Table.RESULT.getName();
 
     /**
      * (non-Javadoc)
@@ -38,21 +37,16 @@ public class ResultTable implements F1Table {
      */
     @Override
     public void createTable() throws SQLException {
-        String username = AccountHelper.GetUsername(); // get the username for the session
-        String raceTable = TableName.RACE.getTableName();
-        String driverTable = TableName.DRIVER.getTableName();
-        String constructorTable = TableName.CONSTRUCTOR.getTableName();
-        String statusTable = TableName.STATUS.getTableName();
 
         // create statement for result table
         String str = """
-                IF OBJECT_ID(N'%1$s.%2$s', N'U') IS NULL
+                IF OBJECT_ID(N'%s', N'U') IS NULL
                 BEGIN
-                    CREATE TABLE %1$s.%2$s (
+                    CREATE TABLE %<s (
                         resultId        INT  PRIMARY KEY NOT NULL,
-                        raceId          INT  FOREIGN KEY REFERENCES %1$s.%3$s (raceId) NOT NULL,
-                        driverId        INT  FOREIGN KEY REFERENCES %1$s.%4$s (driverId) NOT NULL,
-                        constructorId   INT  FOREIGN KEY REFERENCES %1$s.%5$s (constructorId) NOT NULL,
+                        raceId          INT  FOREIGN KEY REFERENCES %s (raceId) NOT NULL,
+                        driverId        INT  FOREIGN KEY REFERENCES %s (driverId) NOT NULL,
+                        constructorId   INT  FOREIGN KEY REFERENCES %s (constructorId) NOT NULL,
                         number          INT ,
                         grid            INT  NOT NULL,
                         position        INT ,
@@ -64,10 +58,10 @@ public class ResultTable implements F1Table {
                         rank            INT ,
                         fastestLapTime  INT,
                         fastestLapSpeed FLOAT ,
-                        statusId        INT  FOREIGN KEY REFERENCES %1$s.%6$s (statusId) NOT NULL
+                        statusId        INT  FOREIGN KEY REFERENCES %s (statusId) NOT NULL
                     );
                 END
-                """.formatted(username, tableName, raceTable, driverTable, constructorTable, statusTable);
+                """.formatted(Table.RESULT, Table.RACE, Table.DRIVER, Table.CONSTRUCTOR, Table.STATUS);
 
         // create the statement then execute it
         Statement stmt = DBConnection.GetConnection().createStatement();
@@ -84,7 +78,7 @@ public class ResultTable implements F1Table {
 
         // insert query
         String str = """
-                INSERT  INTO %s.%s (
+                INSERT  INTO %s (
                     resultId,
                     raceId,
                     driverId,
@@ -103,7 +97,7 @@ public class ResultTable implements F1Table {
                     statusId
                 )
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
-                        """.formatted(AccountHelper.GetUsername(), tableName);
+                        """.formatted(Table.RESULT);
         ;
 
         // prepared statement to be executed
@@ -185,7 +179,7 @@ public class ResultTable implements F1Table {
      */
     @Override
     public void dropTable() throws SQLException {
-        DropTable.DropATable(tableName);
+        DropTable.DropATable(Table.RESULT.toString());
     }
 
     // getter
@@ -202,7 +196,7 @@ public class ResultTable implements F1Table {
     public void selectAll() throws SQLException {
 
         // perform selct * from table_name query
-        ResultSet res = SelectAll.SelectAllFromTable(tableName);
+        ResultSet res = SelectAll.SelectAllFromTable(Table.RESULT.toString());
 
         // output configuration
         TabData[] colData = {

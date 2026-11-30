@@ -6,8 +6,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 
 import logic.DBConnection;
-import logic.TableName;
-import logic.util.Strings;
+import logic.Table;
 import ui.Printer;
 import ui.Prompter;
 import ui.util.TabData;
@@ -28,12 +27,6 @@ public class DriverFastestLapTime extends Query {
 
         String driverId = args[0].trim();
 
-        // handle invalid inputs
-        if (!Strings.IsValidCell(driverId)) {
-            Prompter.PromptInvalidArgs();
-            return;
-        }
-
         String str = """
                 SELECT   d.driverId,
                          c.name,
@@ -49,8 +42,8 @@ public class DriverFastestLapTime extends Query {
                          %s AS c
                          ON ra.circuitId = c.circuitId
                 WHERE    d.driverId = ?
-                GROUP BY d.driverId, c.circuitId, c.name;""".formatted(table(TableName.DRIVER),
-                table(TableName.RESULT), table(TableName.RACE), table(TableName.CIRCUIT));
+                GROUP BY d.driverId, c.circuitId, c.name;""".formatted(Table.DRIVER, Table.RESULT, Table.RACE,
+                Table.CIRCUIT);
 
         Connection connection = DBConnection.GetConnection();
 

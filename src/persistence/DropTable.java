@@ -4,7 +4,6 @@ import java.sql.Connection;
 import java.sql.SQLException;
 import java.sql.Statement;
 
-import logic.AccountHelper;
 import logic.DBConnection;
 
 /**
@@ -21,10 +20,8 @@ public class DropTable {
      */
     public static void DropATable(String tableName) throws SQLException {
 
-        String username = AccountHelper.GetUsername();
-
         // sql statement
-        String str = "DROP TABLE IF EXISTS %s.%s;".formatted(username, tableName);
+        String str = "DROP TABLE IF EXISTS %s;".formatted(tableName);
 
         // create connection
         Connection connection = DBConnection.GetConnection();

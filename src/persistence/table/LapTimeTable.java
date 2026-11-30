@@ -11,9 +11,8 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
-import logic.AccountHelper;
 import logic.DBConnection;
-import logic.TableName;
+import logic.Table;
 import logic.util.Constants;
 import persistence.DropTable;
 import persistence.SelectAll;
@@ -27,7 +26,7 @@ import ui.util.TabData;
  */
 public class LapTimeTable implements F1Table {
 
-    private final String tableName = TableName.LAP_TIME.getTableName();
+    private final String tableName = Table.LAP_TIME.getName();
 
     /**
      * (non-Javadoc)
@@ -36,24 +35,21 @@ public class LapTimeTable implements F1Table {
      */
     @Override
     public void createTable() throws SQLException {
-        String username = AccountHelper.GetUsername(); // get the username for the session
-        String raceTable = TableName.RACE.getTableName();
-        String driverTable = TableName.DRIVER.getTableName();
 
         // create statement for lap times table
         String str = """
-                IF OBJECT_ID(N'%1$s.%2$s', N'U') IS NULL
+                IF OBJECT_ID(N'%s', N'U') IS NULL
                 BEGIN
-                    CREATE TABLE %1$s.%2$s (
-                        raceId       INT FOREIGN KEY REFERENCES %1$s.%3$s (raceId) NOT NULL,
-                        driverId     INT FOREIGN KEY REFERENCES %1$s.%4$s (driverId) NOT NULL,
+                    CREATE TABLE %<s (
+                        raceId       INT FOREIGN KEY REFERENCES %s (raceId) NOT NULL,
+                        driverId     INT FOREIGN KEY REFERENCES %s (driverId) NOT NULL,
                         lap          INT NOT NULL,
                         position     INT NOT NULL,
                         milliseconds INT NOT NULL,
                         PRIMARY KEY (raceId, driverId, lap)
                     );
                 END
-                """.formatted(username, tableName, raceTable, driverTable);
+                """.formatted(Table.LAP_TIME, Table.RACE, Table.DRIVER);
 
         // create the statement then execute it
         Statement stmt = DBConnection.GetConnection().createStatement();
@@ -70,7 +66,7 @@ public class LapTimeTable implements F1Table {
 
         // insert query
         String str = """
-                INSERT  INTO %s.%s (
+                INSERT  INTO %s (
                     raceId,
                     driverId,
                     lap,
@@ -79,7 +75,7 @@ public class LapTimeTable implements F1Table {
 
                 )
                 VALUES (?, ?, ?, ?, ?);
-                        """.formatted(AccountHelper.GetUsername(), tableName);
+                        """.formatted(Table.LAP_TIME);
         ;
 
         // prepared statement to be executed
@@ -141,7 +137,7 @@ public class LapTimeTable implements F1Table {
      */
     @Override
     public void dropTable() throws SQLException {
-        DropTable.DropATable(tableName);
+        DropTable.DropATable(Table.LAP_TIME.toString());
     }
 
     // getter
@@ -158,7 +154,7 @@ public class LapTimeTable implements F1Table {
     public void selectAll() throws SQLException {
 
         // perform selct * from table_name query
-        ResultSet res = SelectAll.SelectAllFromTable(tableName);
+        ResultSet res = SelectAll.SelectAllFromTable(Table.LAP_TIME.toString());
 
         // output configuration
         TabData[] colData = {

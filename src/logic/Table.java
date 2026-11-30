@@ -4,7 +4,7 @@ package logic;
  * TableName
  * Enum to hold table names. prevents hard coding
  */
-public enum TableName {
+public enum Table {
 
     // table names
     CONSTRUCTOR("constructor"),
@@ -22,15 +22,20 @@ public enum TableName {
     RESULT("result");
 
     // instance method for string
-    private String tableName;
+    private String name;
 
     // enum constructor
-    TableName(String tableName) {
-        this.tableName = tableName;
+    Table(String name) {
+        this.name = name;
     }
 
     // getter
-    public String getTableName() {
-        return this.tableName;
+    public String getName() {
+        return this.name;
+    }
+
+    @Override
+    public String toString() {
+        return AccountHelper.GetUsername() + "." + name;
     }
 }
