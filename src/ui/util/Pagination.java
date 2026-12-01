@@ -95,7 +95,7 @@ public class Pagination {
             String input = scanner.nextLine().trim();
 
             // keep prompting the user for invalid entries
-            while (input.equals("a") && input.equals("d")) {
+            while (!input.equals("a") && !input.equals("d")) {
                 System.out.print("Enter 'A' to quit | Enter 'D' to continue: ");
                 input = scanner.nextLine().trim();// read line
             }
