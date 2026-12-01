@@ -17,6 +17,7 @@ public class Pagination {
     private final int PAGE_SIZE;// configurable max page size
     private boolean isTerminated; // true if user terminates the query result
     private int count;// number of rows printed in current page
+    private int pageNumber; // current page
 
     /**
      * constructor to initialize pagination
@@ -27,6 +28,7 @@ public class Pagination {
         this.PAGE_SIZE = pageSize != null ? pageSize : DEFAULT_PAGE_SIZE;
         this.isTerminated = false;
         this.count = 0;
+        this.pageNumber = 0;
     }
 
     /**
@@ -84,19 +86,21 @@ public class Pagination {
      */
     private void nextPageOrExit() {
 
+        String prompt = "Enter 'A' to quit | Enter 'D' to continue (page: %d): ".formatted(++this.pageNumber);
+
         try {
             // fetch same scanner as the one running in the UI
             Scanner scanner = ScannerHelper.GetScanner();
 
             // prompt for user
-            System.out.print("Enter 'A' to quit | Enter 'D' to continue: ");
+            System.out.print(prompt);
 
             // read the line
             String input = scanner.nextLine().trim();
 
             // keep prompting the user for invalid entries
-            while (input.equals("a") && input.equals("d")) {
-                System.out.print("Enter 'A' to quit | Enter 'D' to continue: ");
+            while (!(input.equals("a") || input.equals("d"))) {
+                System.out.print(prompt);
                 input = scanner.nextLine().trim();// read line
             }
 
