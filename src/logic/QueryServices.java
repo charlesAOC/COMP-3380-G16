@@ -3,6 +3,7 @@ package logic;
 import java.sql.SQLException;
 import java.util.Arrays;
 import java.util.Map;
+import java.util.Scanner;
 
 import logic.util.Strings;
 import persistence.AvgLapByCircuit;
@@ -211,8 +212,25 @@ public class QueryServices {
     public static void DropAllTables() {
         try {
 
-            // drop all tables
-            TableServices.DropTables();
+            // prompt the user first
+            Prompter.PromtUser("Confirm you wish to DROP ALL tables?\nY for YES | any other key for NO");
+
+            Scanner scanner = ScannerHelper.GetScanner();
+
+            if (scanner.hasNextLine()) {
+                String input = scanner.nextLine();
+
+                if (input.toLowerCase().equals("y")) {
+
+                    // drop all tables
+                    TableServices.DropTables();
+
+                    System.out.println(
+                            "\nRe-initialize DB with 'init' OR create tables with 'create' then insert data with 'insert'");
+                } else {
+                    System.out.println("Tables were not dropped...");
+                }
+            }
 
         } catch (SQLException e) {
             System.out.println(e.getMessage());
