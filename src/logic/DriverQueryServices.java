@@ -68,7 +68,8 @@ public class DriverQueryServices extends QueryServices {
         System.out.println("search <name>         - search for drivers with <name> in their first/last name");
         System.out.println("set <driverId>        - Set/unset <driverId> in memory");
         System.out.println("bio <driverId>        - Display bio for driver with driverId <driverId>");
-        System.out.println("fin <driverId>        - Display finish position counts for <driverId>");
+        System.out.println(
+                "fin <driverId>        - Display finish position counts for <driverId>. Comapre to total avg for each pos.");
         System.out.println("flt <driverId>        - Display fastest lap times for <driverId> on each circuit");
         System.out.println("con <driverId>        - Display all constructors <driverId> has raced for");
         System.out.println("pod <driverId>        - Display all podium appearances for <driverId>");
