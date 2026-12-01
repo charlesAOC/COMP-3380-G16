@@ -43,7 +43,9 @@ public class QueryServices {
             Map.entry("4", () -> new DriverFastestSpeed().executeQuery()),
             Map.entry("driver", () -> EnterDriverMode()),
             Map.entry("con", () -> EnterConstructorMode()),
+            Map.entry("init", () -> InitAPP()),
             Map.entry("create", () -> CreateTables()),
+            Map.entry("drop", () -> DropAllTables()),
             Map.entry("insert", () -> InsertData()),
             Map.entry("select", () -> SelectData(USERARG)),
             Map.entry("tables", () -> PrintTables()),
@@ -129,7 +131,9 @@ public class QueryServices {
         System.out.println("h              - Display help");
         System.out.println("driver         - Enter Driver profile mode");
         System.out.println("con            - Enter Constructor profile mode");
+        System.out.println("init           - Create and Insert data into tables at once");
         System.out.println("create         - Create tables");
+        System.out.println("drop           - Drop ALL tables");
         System.out.println("insert         - Insert data");
         System.out.println("select <table> - Display table contents");
         System.out.println("tables         - List available tables");
@@ -146,6 +150,18 @@ public class QueryServices {
         System.out.println("2              - Fastest Pit Stops");
         System.out.println("3 <name>       - search driver with name matching <name>");
         System.out.println("4              - max speeds ever recorded in DESC order");
+    }
+
+    /**
+     * create and insert data into tables in one command
+     */
+    private static void InitAPP() {
+
+        // create tables
+        CreateTables();
+
+        // insert data
+        InsertData();
     }
 
     // create tables
@@ -185,6 +201,20 @@ public class QueryServices {
             System.out.println("Invalid table name. Please enter 'tables' to confirm table names.");
         } catch (SQLException e) {
             // for anything wrong with the sql
+            System.out.println(e.getMessage());
+        }
+    }
+
+    /**
+     * method to drop all tables in the db
+     */
+    public static void DropAllTables() {
+        try {
+
+            // drop all tables
+            TableServices.DropTables();
+
+        } catch (SQLException e) {
             System.out.println(e.getMessage());
         }
     }
