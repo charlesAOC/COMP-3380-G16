@@ -12,6 +12,7 @@ import persistence.DriverFastestSpeed;
 import persistence.FastestPitStops;
 import persistence.SearchDriver;
 import ui.UserInterface;
+import ui.util.Pagination;
 import ui.util.Prompter;
 import ui.util.UIMode;
 
@@ -26,7 +27,7 @@ public class QueryServices {
     protected static String ID = null;
 
     // commands requiring integer/string arguments
-    private static String[] REQ_INT = {};
+    private static String[] REQ_INT = {}; // "-p"
     private static String[] REQ_STR = { "select", "3" };
 
     /**
@@ -50,7 +51,8 @@ public class QueryServices {
             Map.entry("insert", () -> InsertData()),
             Map.entry("select", () -> SelectData(USERARG)),
             Map.entry("tables", () -> PrintTables()),
-            Map.entry("clear", () -> Prompter.ClearConsole()));
+            Map.entry("clear", () -> Prompter.ClearConsole()),
+            Map.entry("-p", () -> Pagination.setPageSize(USERARG)));
 
     /**
      * method eecute UI commands.
@@ -129,18 +131,21 @@ public class QueryServices {
     // print the help prompt
     private static void printHelp() {
         System.out.println("Available commands:");
-        System.out.println("h              - Display help");
-        System.out.println("driver         - Enter Driver profile mode");
-        System.out.println("con            - Enter Constructor profile mode");
-        System.out.println("init           - Create and Insert data into tables at once");
-        System.out.println("create         - Create tables");
-        System.out.println("drop           - Drop ALL tables");
-        System.out.println("insert         - Insert data");
-        System.out.println("select <table> - Display table contents");
-        System.out.println("tables         - List available tables");
-        System.out.println("Queries        -List of available queries");
-        System.out.println("clear          -clear the terminal");
-        System.out.println("q              - Quit");
+        System.out.println("h                  - Display help");
+        System.out.println("driver             - Enter Driver profile mode");
+        System.out.println("con                - Enter Constructor profile mode");
+        System.out.println("init               - Create and Insert data into tables at once");
+        System.out.println("create             - Create tables");
+        System.out.println("drop               - Drop ALL tables");
+        System.out.println("insert             - Insert data");
+        System.out.println("select <table>     - Display table contents");
+        System.out.println("tables             - List available tables");
+        System.out.println("Queries            - List of available queries");
+        System.out.println("clear              - Clear the terminal");
+        System.out.println("q                  - Quit");
+        System.out.println("\n-------------------APP CONFIGURATIONS-------------------");
+        System.out.println("-p <integer>       - Set pagination limit");
+        System.out.println();
     }
 
     // print the list of queries
@@ -151,6 +156,7 @@ public class QueryServices {
         System.out.println("2              - Fastest Pit Stops");
         System.out.println("3 <name>       - search driver with name matching <name>");
         System.out.println("4              - max speeds ever recorded in DESC order");
+        System.out.println();
     }
 
     /**

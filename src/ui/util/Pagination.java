@@ -3,6 +3,7 @@ package ui.util;
 import java.util.Scanner;
 
 import logic.ScannerHelper;
+import logic.util.Strings;
 
 /**
  * Pagination
@@ -11,7 +12,7 @@ import logic.ScannerHelper;
 public class Pagination {
 
     // default page size if null is passed to constructor
-    private static final int DEFAULT_PAGE_SIZE = 100;
+    private static int DEFAULT_PAGE_SIZE = 100;
 
     private final int PAGE_SIZE;// configurable max page size
     private boolean isTerminated; // true if user terminates the query result
@@ -107,6 +108,32 @@ public class Pagination {
             System.out.println(e.getMessage()); // exception with io
         }
 
+    }
+
+    /**
+     * sets the default pagination page size
+     * integer check is done in calling function
+     * 
+     * @param num value to set the page size to
+     */
+    public static void setPageSize(String num) {
+
+        String errorMsg = "Please enter a valid INTEGER...";
+
+        // check if its a valid input first
+        if (!Strings.IsValidCell(num)) {
+            System.out.println(errorMsg);
+        } else {
+
+            // check if its a number
+            try {
+                DEFAULT_PAGE_SIZE = Integer.parseInt(num);
+            } catch (NumberFormatException e) {
+
+                // if its not a number
+                System.out.println(errorMsg);
+            }
+        }
     }
 
 }
