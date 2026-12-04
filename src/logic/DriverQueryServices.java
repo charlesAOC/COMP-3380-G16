@@ -157,6 +157,7 @@ public class DriverQueryServices extends QueryServices {
      * back to default mode
      */
     protected static void LeaveMode() {
+        SetID(null);// drop the set ID when switching modes
         System.out.println("Leaving %s mode...".formatted(UserInterface.getUIMode().getDisplay()));
         System.out.println("Type h for help.");
         UserInterface.SetUIMode(UIMode.DEFAULT);
