@@ -14,14 +14,19 @@ import ui.util.TabData;
 /**
  * DriverFinishPos
  * total count of each time a driver finished in each position. sorted by
- * position asc
+ * position asc. Including drivers avg for eacg position and compared with total
+ * avg for all driver.
+ * 
+ * total avg is calculated by calculating the total times all drivers finished
+ * in a position divided by the total number of drivers
  */
 public class DriverFinishPos extends Query {
 
     /**
      * Get the total number of times a driver finished in each position
+     * compared to the total average for all drivers.
      * 
-     * args - [driverId, position]
+     * args - [driverId]
      * 
      * @see persistence.Query#executeQuery(java.lang.String[])
      */
@@ -31,34 +36,48 @@ public class DriverFinishPos extends Query {
         String driverId = args[0].trim();
 
         String str = """
-                SELECT   d.driverId,
-                         r.position,
-                         COUNT(*)     AS finishes
-                FROM     %s AS d
+                WITH     total_avg
+                AS       (SELECT   rr.[position] AS position,
+                                   CAST (count(*) AS DECIMAL (10, 2)) / (SELECT count(*)
+                                                                         FROM   %1$s) AS average
+                          FROM     %2$s AS rr
+                          GROUP BY rr.[position])
+                SELECT   t.position,
+                         COUNT(r.[position]) AS finishes,
+                         (CAST (count(r.[position]) AS DECIMAL (10, 2)) / (SELECT count(DISTINCT [position])
+                                                                           FROM   %2$s
+                                                                           WHERE  driverId = ?)) AS driver_avg,
+                         t.average
+                FROM     %1$s AS d
                          INNER JOIN
-                         %s AS r
+                         %2$s AS r
                          ON d.driverId = r.driverId
-                WHERE    d.driverId = ?
-                GROUP BY d.driverId, r.position
-                ORDER BY r.position;""".formatted(Table.DRIVER, Table.RESULT);
+                            AND d.driverId = ?
+                         RIGHT OUTER JOIN
+                         total_avg AS t
+                         ON r.[position] = t.[position]
+                GROUP BY t.average, t.[position]
+                ORDER BY t.[position];""".formatted(Table.DRIVER, Table.RESULT);
 
         Connection connection = DBConnection.GetConnection();
 
         try (PreparedStatement stmt = connection.prepareStatement(str)) {
             stmt.setInt(1, Integer.parseInt(driverId));
+            stmt.setInt(2, Integer.parseInt(driverId));
 
             ResultSet rs = stmt.executeQuery();
 
             // table config
             TabData[] tableData = {
-                    new TabData("driverId", 10),
                     new TabData("position", 10),
-                    new TabData("finishes", 10)
+                    new TabData("finishes", 10),
+                    new TabData("personal avg", 15),
+                    new TabData("total avg", 15)
             };
 
             // prompt the user
             Prompter prompt = new Prompter(
-                    "Searching drivers finish position data with driverId:'%s'".formatted(driverId));
+                    "Searching for finish position data with driverId:'%s'".formatted(driverId));
 
             // print output header
             int tableWidth = Printer.PrintHeader(tableData);
@@ -68,7 +87,8 @@ public class DriverFinishPos extends Query {
                 String[] colValues = {
                         rs.getInt(1) + "",
                         rs.getInt(2) + "",
-                        rs.getInt(3) + ""
+                        String.format("%.4f", rs.getFloat(3)),
+                        String.format("%.4f", rs.getFloat(4))
                 };
 
                 // print output row
@@ -79,7 +99,7 @@ public class DriverFinishPos extends Query {
             Printer.PrintFooter(tableWidth);
 
             // prompt the user
-            prompt.endPrompt("Found drivers finish position data with driverId:'%s'".formatted(driverId));
+            prompt.endPrompt("Found finish position data with driverId:'%s'".formatted(driverId));
 
         } catch (SQLException | NumberFormatException e) {
             System.out.println(e.getMessage());
