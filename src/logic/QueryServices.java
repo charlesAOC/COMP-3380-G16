@@ -7,6 +7,8 @@ import java.util.Scanner;
 
 import logic.util.Strings;
 import persistence.AvgLapByCircuit;
+import persistence.ConstructorChampionships;
+import persistence.ConstructorPitEfficiency;
 import persistence.DangerAndAttribution;
 import persistence.DriverFastestSpeed;
 import persistence.FastestPitStops;
@@ -43,6 +45,8 @@ public class QueryServices {
             Map.entry("2", () -> new FastestPitStops().executeQuery()),
             Map.entry("3", () -> new SearchDriver().executeQuery(USERARG)),
             Map.entry("4", () -> new DriverFastestSpeed().executeQuery()),
+            Map.entry("5", () -> new ConstructorChampionships().executeQuery(USERARG)),
+            Map.entry("6", () -> new ConstructorPitEfficiency().executeQuery(USERARG)),
             Map.entry("driver", () -> EnterDriverMode()),
             Map.entry("con", () -> EnterConstructorMode()),
             Map.entry("init", () -> InitAPP()),
@@ -156,6 +160,8 @@ public class QueryServices {
         System.out.println("2              - Fastest Pit Stops");
         System.out.println("3 <name>       - search driver with name matching <name>");
         System.out.println("4              - max speeds ever recorded in DESC order");
+        System.out.println("5 <name>       - Constructor Championships");
+        System.out.println("6 <name>       - Constructor Pit Efficiency");
         System.out.println();
     }
 
