@@ -12,7 +12,9 @@ import persistence.ConstructorPitEfficiency;
 import persistence.DangerAndAttribution;
 import persistence.DriverFastestSpeed;
 import persistence.FastestPitStops;
+import persistence.GPWinsLeaderboard;
 import persistence.SearchDriver;
+import persistence.SprintWeekendPointsHaul;
 import ui.UserInterface;
 import ui.util.Pagination;
 import ui.util.Prompter;
@@ -30,7 +32,7 @@ public class QueryServices {
 
     // commands requiring integer/string arguments
     private static String[] REQ_INT = {}; // "-p"
-    private static String[] REQ_STR = { "select", "3" };
+    private static String[] REQ_STR = { "select", "3", "5", "6" };
 
     /**
      * Map to organise queries
@@ -47,6 +49,8 @@ public class QueryServices {
             Map.entry("4", () -> new DriverFastestSpeed().executeQuery()),
             Map.entry("5", () -> new ConstructorChampionships().executeQuery(USERARG)),
             Map.entry("6", () -> new ConstructorPitEfficiency().executeQuery(USERARG)),
+            Map.entry("7", () -> new SprintWeekendPointsHaul().executeQuery(USERARG)),
+            Map.entry("8", () -> new GPWinsLeaderboard().executeQuery(USERARG)),
             Map.entry("driver", () -> EnterDriverMode()),
             Map.entry("con", () -> EnterConstructorMode()),
             Map.entry("init", () -> InitAPP()),
@@ -160,9 +164,10 @@ public class QueryServices {
         System.out.println("2              - Fastest Pit Stops");
         System.out.println("3 <name>       - search driver with name matching <name>");
         System.out.println("4              - max speeds ever recorded in DESC order");
-        System.out.println("5 <name>       - Constructor Championships");
-        System.out.println("6 <name>       - Constructor Pit Efficiency");
-        System.out.println("7       - Career GP Wins Leaderboard");
+        System.out.println("5 <name>       - constructor championships matching <name>");
+        System.out.println("6 <name>       - constructor pit stop efficiency matching <name>");
+        System.out.println("7 [filter]     - Sprint weekend total points haul (optional constructor/race/year filter)");
+        System.out.println("8 [filter]     - GP wins leaderboard (optional driver/nationality filter)");
         System.out.println();
     }
 
