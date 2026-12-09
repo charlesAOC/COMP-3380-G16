@@ -11,38 +11,47 @@ import ui.util.TabData;
 public class ConstructorChampionships extends Query {
 
     /**
-     * find all the constructors a driver has results for
+     * Find constructor championship titles for constructors matching the search term
+     * 
+     * args - constructor name/ref search term
      * 
      * @see persistence.Query#executeQuery(java.lang.String[])
      */
     @Override
     public void executeQuery(String... args) {
+        String searchTerm = args[0].trim();
+
         String str = """
-              SELECT c.name AS constructor_name, COUNT(cs.constructorStandingsId) AS championship_titles, SUM(cs.wins) AS title_season_wins
-                FROM constructor_standing cs
-                JOIN race ra ON cs.raceId = ra.raceId
-                JOIN constructor c ON cs.constructorId = c.constructorId
-                WHERE cs.position = 1 
-                AND ra.round = (
-                SELECT MAX(round) 
-                FROM race 
-                WHERE year = ra.year
-                )
+                SELECT c.name AS constructor_name,
+                       COUNT(cs.constructorStandingsId) AS championship_titles,
+                       SUM(cs.wins) AS title_season_wins
+                FROM %s cs
+                JOIN %s ra ON cs.raceId = ra.raceId
+                JOIN %s c ON cs.constructorId = c.constructorId
+                WHERE cs.position = 1
+                  AND ra.round = (
+                      SELECT MAX(round)
+                      FROM %s
+                      WHERE year = ra.year
+                  )
+                  AND (c.name LIKE ? OR c.constructorRef LIKE ?)
                 GROUP BY c.constructorId, c.name
                 ORDER BY championship_titles DESC, title_season_wins DESC;
-
-                """;
+                """.formatted(Table.CONSTRUCTOR_STANDING, Table.RACE, Table.CONSTRUCTOR, Table.RACE);
 
         Connection connection = DBConnection.GetConnection();
 
         try (PreparedStatement stmt = connection.prepareStatement(str)) {
+            stmt.setString(1, "%" + searchTerm + "%");
+            stmt.setString(2, "%" + searchTerm + "%");
 
             ResultSet rs = stmt.executeQuery();
 
             // table config
             TabData[] tableData = {
                     new TabData("constructor", 40),
-                    new TabData("championships", 20)
+                    new TabData("championships", 20),
+                    new TabData("title season wins", 20)
             };
 
             // print output header
@@ -51,9 +60,10 @@ public class ConstructorChampionships extends Query {
             // print output rows
             while (rs.next()) {
                 String constructorName = rs.getString("constructor_name");
-                String championships = rs.getString("championships");
+                String championships = rs.getString("championship_titles");
+                String titleSeasonWins = rs.getString("title_season_wins");
 
-                Printer.PrintRow(tableData, new String[] { constructorName, championships });
+                Printer.PrintRow(tableData, new String[] { constructorName, championships, titleSeasonWins });
             }
 
             // print output footer
@@ -62,7 +72,7 @@ public class ConstructorChampionships extends Query {
         } catch (SQLException e) {
             System.out.println(e.getMessage());
         }
-        
+
     }
-    
+
 }
