@@ -39,8 +39,8 @@ public class SelectDriverByID extends Query {
             // get the result | set driver bio info
             while (res.next()) {
                 Printer.PrintBioRow("driverId", res.getInt(1) + "");
-                Printer.PrintBioRow("First Name", res.getString(2));
-                Printer.PrintBioRow("Last Name", res.getString(3));
+                Printer.PrintBioRow("First Name", res.getString(3));
+                Printer.PrintBioRow("Last Name", res.getString(2));
                 Printer.PrintBioRow("Driver Ref", res.getString(4));
                 Printer.PrintBioRow("Date of Birth", res.getString(5));
                 Printer.PrintBioRow("Nationality", res.getString(6));
