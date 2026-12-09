@@ -162,6 +162,7 @@ public class QueryServices {
         System.out.println("4              - max speeds ever recorded in DESC order");
         System.out.println("5 <name>       - Constructor Championships");
         System.out.println("6 <name>       - Constructor Pit Efficiency");
+        System.out.println("7       - Career GP Wins Leaderboard");
         System.out.println();
     }
 
