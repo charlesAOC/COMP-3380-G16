@@ -11,7 +11,6 @@ import persistence.ConstructorRacingYears;
 import persistence.SearchConstructor;
 import persistence.SelectConstructorByID;
 import ui.util.Printer;
-import ui.util.Prompter;
 
 /**
  * ConstructorQueryServices
@@ -36,7 +35,6 @@ public class ConstructorQueryServices extends DriverQueryServices {
             Map.entry("svf", () -> new ConstructorAvgPolDif().executeQuery(IsSet() ? ID : USERARG)),
             Map.entry("fav", () -> new ConstructorFavCircuit().executeQuery(IsSet() ? ID : USERARG)),
             Map.entry("bio", () -> DisplayConstructorBio(IsSet() ? ID : USERARG)),
-            Map.entry("clear", () -> Prompter.ClearConsole()),
             Map.entry("back", () -> LeaveMode()));
 
     /**
@@ -67,6 +65,8 @@ public class ConstructorQueryServices extends DriverQueryServices {
         System.out.println(
                 "svf <constructorId>           - Display avg finish pos. for each starting pos. for <constructorId>");
         System.out.println("drivers <constructorId>       - Display all drivers that have raced for <constructorId>");
+        System.out.println("\n-------------------APP CONFIGURATIONS-------------------");
+        System.out.println("-p <integer>       - Set pagination limit");
         System.out.println();
     }
 

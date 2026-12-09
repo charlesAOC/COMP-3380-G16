@@ -43,7 +43,6 @@ public class DriverQueryServices extends QueryServices {
             Map.entry("fls", () -> new DriverFastestLapSpeed().executeQuery(IsSet() ? ID : USERARG)),
             Map.entry("con", () -> new DriverConstructors().executeQuery(IsSet() ? ID : USERARG)),
             Map.entry("pod", () -> new DriverPodium().executeQuery(IsSet() ? ID : USERARG)),
-            Map.entry("clear", () -> Prompter.ClearConsole()),
             Map.entry("back", () -> LeaveMode()));
 
     /**
@@ -77,6 +76,8 @@ public class DriverQueryServices extends QueryServices {
                 "fls <driverId>        - Display fastest lap speed for <driverId> on each circuit, compared to the fastest ever recorded.");
         System.out.println("con <driverId>        - Display all constructors <driverId> has raced for");
         System.out.println("pod <driverId>        - Display all podium appearances for <driverId>");
+        System.out.println("\n-------------------APP CONFIGURATIONS-------------------");
+        System.out.println("-p <integer>       - Set pagination limit");
         System.out.println();
     }
 

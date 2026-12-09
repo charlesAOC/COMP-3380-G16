@@ -1,5 +1,6 @@
 package ui;
 
+import java.util.Arrays;
 import java.util.Scanner;
 
 import logic.ConstructorQueryServices;
@@ -13,6 +14,7 @@ public class UserInterface {
 
     // UI display mode DEFAULT | Driver
     private static UIMode UI_MODE = UIMode.DEFAULT;
+    private static String[] SHARED = { "clear", "-p" }; // shared commands
 
     // run the user interface
     public static void RunConsole() {
@@ -43,9 +45,14 @@ public class UserInterface {
                 break;
             }
 
+            // check if its a shared commmand
+            boolean sharedCommand = Arrays.stream(SHARED).anyMatch(val -> val.equals(command));
+
             // execute query with args
             boolean cmdExecuted;
-            if (UI_MODE == UIMode.DRIVER) {
+            if (sharedCommand) { // if its a shared command
+                cmdExecuted = QueryServices.Execute(command, arg);
+            } else if (UI_MODE == UIMode.DRIVER) {
                 cmdExecuted = DriverQueryServices.Execute(command, arg);
             } else if (UI_MODE == UIMode.CONSTRUCTOR) {
                 cmdExecuted = ConstructorQueryServices.Execute(command, arg);
