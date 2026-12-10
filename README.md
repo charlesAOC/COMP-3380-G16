@@ -25,3 +25,11 @@
 [![Watch the video](https://drive.google.com/file/d/1D9cUZXlfFiCM9nTjhCluyuDBo0GjppGP/view?usp=drive_link)](https://drive.google.com/file/d/1D9cUZXlfFiCM9nTjhCluyuDBo0GjppGP/view?usp=drive_link)
 
 [Watch the video on Google Drive](https://drive.google.com/file/d/1D9cUZXlfFiCM9nTjhCluyuDBo0GjppGP/view?usp=sharing)
+
+<iframe
+  src="https://drive.google.com/file/d/1D9cUZXlfFiCM9nTjhCluyuDBo0GjppGP/preview"
+  width="640"
+  height="360"
+  allow="autoplay"
+  allowfullscreen>
+</iframe>
