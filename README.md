@@ -13,3 +13,7 @@
 - set username and password in config file
 - "make" from the root folder in the command line
 - clear .class files with "make clean"
+
+## Demonstration
+
+[Watch the video](https://drive.google.com/file/d/1D9cUZXlfFiCM9nTjhCluyuDBo0GjppGP/preview)
