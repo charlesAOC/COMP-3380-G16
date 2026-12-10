@@ -20,3 +20,5 @@
 
 
 <iframe src="https://drive.google.com/file/d/1D9cUZXlfFiCM9nTjhCluyuDBo0GjppGP/preview" width="640" height="480"></iframe>
+
+[![Video preview](thumbnail-image-url)](https://drive.google.com/file/d/1D9cUZXlfFiCM9nTjhCluyuDBo0GjppGP/preview)
